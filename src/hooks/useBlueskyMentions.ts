@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { backlinkAtUri, fetchBacklinks } from "@/lib/atproto/backlinks";
 import { getBlueskyPostsByUris, type BlueskyPostData } from "@/lib/atproto/bluesky";
 
@@ -8,35 +8,80 @@ export type UseBlueskyMentionsResult = {
   loadFailed: boolean;
 };
 
-export function useBlueskyMentions(subject: string): UseBlueskyMentionsResult {
-  const [posts, setPosts] = useState<BlueskyPostData[] | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+type MentionsStore = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => UseBlueskyMentionsResult;
+};
 
-  useEffect(() => {
-    let cancelled = false;
+const INITIAL_SNAPSHOT: UseBlueskyMentionsResult = {
+  posts: null,
+  isLoading: true,
+  loadFailed: false,
+};
 
-    (async () => {
-      try {
-        const records = await fetchBacklinks(subject);
-        const uris = records.map(backlinkAtUri);
-        const fetched = await getBlueskyPostsByUris(uris);
-        const resolved = fetched.filter(
-          (post): post is BlueskyPostData => post !== null,
-        );
-        resolved.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+const stores = new Map<string, MentionsStore>();
 
-        if (!cancelled) setPosts(resolved);
-      } catch {
-        if (!cancelled) setLoadFailed(true);
+function getServerSnapshot(): UseBlueskyMentionsResult {
+  return INITIAL_SNAPSHOT;
+}
+
+function getMentionsStore(subject: string): MentionsStore {
+  const existing = stores.get(subject);
+  if (existing) return existing;
+
+  let snapshot: UseBlueskyMentionsResult = INITIAL_SNAPSHOT;
+  const listeners = new Set<() => void>();
+  let inFlight = false;
+
+  async function load() {
+    if (inFlight) return;
+    inFlight = true;
+
+    try {
+      const records = await fetchBacklinks(subject);
+      const uris = records.map(backlinkAtUri);
+      const fetched = await getBlueskyPostsByUris(uris);
+      const resolved = fetched.filter((post): post is BlueskyPostData => post !== null);
+      resolved.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+      snapshot = { posts: resolved, isLoading: false, loadFailed: false };
+    } catch {
+      snapshot = { posts: null, isLoading: false, loadFailed: true };
+    } finally {
+      inFlight = false;
+      if (listeners.size === 0 && snapshot.loadFailed) {
+        stores.delete(subject);
+      } else {
+        for (const listener of listeners) {
+          listener();
+        }
       }
-    })();
+    }
+  }
 
-    return () => {
-      cancelled = true;
-    };
-  }, [subject]);
+  const store: MentionsStore = {
+    subscribe(listener) {
+      listeners.add(listener);
+      if (listeners.size === 1 && !inFlight) {
+        void load();
+      }
+      return () => {
+        listeners.delete(listener);
+        if (listeners.size === 0 && snapshot.loadFailed) {
+          stores.delete(subject);
+        }
+      };
+    },
+    getSnapshot() {
+      return snapshot;
+    },
+  };
 
-  const isLoading = posts === null && !loadFailed;
+  stores.set(subject, store);
+  return store;
+}
 
-  return { posts, isLoading, loadFailed };
+export function useBlueskyMentions(subject: string): UseBlueskyMentionsResult {
+  const store = getMentionsStore(subject);
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, getServerSnapshot);
 }
