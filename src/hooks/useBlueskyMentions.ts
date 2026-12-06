@@ -32,10 +32,9 @@ function getMentionsStore(subject: string): MentionsStore {
   let snapshot: UseBlueskyMentionsResult = INITIAL_SNAPSHOT;
   const listeners = new Set<() => void>();
   let inFlight = false;
-  let loaded = false;
 
   async function load() {
-    if (inFlight || loaded) return;
+    if (inFlight) return;
     inFlight = true;
 
     try {
@@ -45,7 +44,6 @@ function getMentionsStore(subject: string): MentionsStore {
       const resolved = fetched.filter((post): post is BlueskyPostData => post !== null);
       resolved.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-      loaded = true;
       snapshot = { posts: resolved, isLoading: false, loadFailed: false };
     } catch {
       snapshot = { posts: null, isLoading: false, loadFailed: true };
@@ -64,7 +62,7 @@ function getMentionsStore(subject: string): MentionsStore {
   const store: MentionsStore = {
     subscribe(listener) {
       listeners.add(listener);
-      if (!loaded && !inFlight) {
+      if (listeners.size === 1 && !inFlight) {
         void load();
       }
       return () => {
