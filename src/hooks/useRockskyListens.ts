@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { getRecentRocksky } from "@/lib/providers/rocksky";
 import type { RockskyScrobbleRecord } from "@/lib/providers/rocksky";
 
@@ -9,31 +9,85 @@ type UseRockskyListensOptions = {
   limit?: number;
 };
 
-export function useRockskyListens({ pds, limit }: UseRockskyListensOptions) {
-  const [scrobbles, setScrobbles] = useState<RockskyScrobbleRecord[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+type RockskySnapshot = {
+  scrobbles: RockskyScrobbleRecord[];
+  isLoading: boolean;
+};
 
-  useEffect(() => {
-    let isMounted = true;
+type RockskyStore = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => RockskySnapshot;
+};
 
-    async function refreshScrobbles() {
-      const recentScrobbles = await getRecentRocksky(pds, limit ?? 4);
+const INITIAL_SNAPSHOT: RockskySnapshot = {
+  scrobbles: [],
+  isLoading: true,
+};
 
-      if (!isMounted) return;
+const EMPTY_SNAPSHOT: RockskySnapshot = {
+  scrobbles: [],
+  isLoading: false,
+};
 
-      setScrobbles(recentScrobbles);
-      setIsLoading(false);
+const stores = new Map<string, RockskyStore>();
+
+function getServerSnapshot(): RockskySnapshot {
+  return INITIAL_SNAPSHOT;
+}
+
+function getRockskyStore(pds: string | null, limit: number): RockskyStore {
+  const key = `${pds ?? ""}\0${limit}`;
+  const existing = stores.get(key);
+  if (existing) return existing;
+
+  let snapshot: RockskySnapshot = pds ? INITIAL_SNAPSHOT : EMPTY_SNAPSHOT;
+  const listeners = new Set<() => void>();
+  let timerId: number | null = null;
+  let generation = 0;
+
+  async function refresh(currentGeneration: number) {
+    const recentScrobbles = await getRecentRocksky(pds, limit);
+    if (generation !== currentGeneration) return;
+
+    snapshot = { scrobbles: recentScrobbles, isLoading: false };
+    for (const listener of listeners) {
+      listener();
     }
+  }
 
-    refreshScrobbles();
+  const store: RockskyStore = {
+    subscribe(listener) {
+      listeners.add(listener);
 
-    const refreshTimer = window.setInterval(refreshScrobbles, REFRESH_INTERVAL);
+      if (pds && listeners.size === 1) {
+        const currentGeneration = generation;
+        void refresh(currentGeneration);
+        timerId = window.setInterval(() => {
+          void refresh(currentGeneration);
+        }, REFRESH_INTERVAL);
+      }
 
-    return () => {
-      isMounted = false;
-      window.clearInterval(refreshTimer);
-    };
-  }, [limit, pds]);
+      return () => {
+        listeners.delete(listener);
+        if (listeners.size === 0) {
+          generation += 1;
+          if (timerId !== null) {
+            window.clearInterval(timerId);
+            timerId = null;
+          }
+        }
+      };
+    },
+    getSnapshot() {
+      return snapshot;
+    },
+  };
 
-  return { scrobbles, isLoading };
+  stores.set(key, store);
+  return store;
+}
+
+export function useRockskyListens({ pds, limit }: UseRockskyListensOptions) {
+  const store = getRockskyStore(pds, limit ?? 4);
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, getServerSnapshot);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { Play } from "lucide-react";
 
 export default function BlueskyVideoPlayer({
@@ -9,35 +9,40 @@ export default function BlueskyVideoPlayer({
   thumbnail: string;
 }) {
   const [playing, setPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!playing || !video) return;
+  const attachVideo = useCallback(
+    (video: HTMLVideoElement | null) => {
+      if (!video) return;
 
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = playlist;
-      video.play();
-      return;
-    }
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = playlist;
+        void video.play().catch(() => {});
+        return () => {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+        };
+      }
 
-    let hls: import("hls.js").default | undefined;
-    let cancelled = false;
+      let hls: import("hls.js").default | undefined;
+      let cancelled = false;
 
-    import("hls.js").then(({ default: Hls }) => {
-      if (cancelled) return;
-      if (!Hls.isSupported()) return;
-      hls = new Hls();
-      hls.loadSource(playlist);
-      hls.attachMedia(video);
-      video.play();
-    });
+      import("hls.js").then(({ default: Hls }) => {
+        if (cancelled) return;
+        if (!Hls.isSupported()) return;
+        hls = new Hls();
+        hls.loadSource(playlist);
+        hls.attachMedia(video);
+        void video.play().catch(() => {});
+      });
 
-    return () => {
-      cancelled = true;
-      hls?.destroy();
-    };
-  }, [playing, playlist]);
+      return () => {
+        cancelled = true;
+        hls?.destroy();
+      };
+    },
+    [playlist],
+  );
 
   if (!playing) {
     return (
@@ -65,7 +70,7 @@ export default function BlueskyVideoPlayer({
 
   return (
     <video
-      ref={videoRef}
+      ref={attachVideo}
       controls
       autoPlay
       poster={thumbnail}

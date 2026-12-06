@@ -1,71 +1,140 @@
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { type ProjectProps } from "@/app/components/Project";
 import { projects } from "@/content/projects";
 import { getRepoData } from "@/lib/providers/github";
 import { getTangledRepo, getTangledStars } from "@/lib/providers/tangled";
 
-export default function useProjects() {
-  const [projectsWithData, setProjectsWithData] = useState<ProjectProps[]>([]);
-  const [isLoading, setLoading] = useState(true);
+const CACHE_KEY = "projectsData:v2";
+const CACHE_TIME_KEY = "projectsDataTime:v2";
+const CACHE_TTL_MS = 600_000;
 
-  useEffect(() => {
-    async function fetchData() {
-      const cached = localStorage.getItem("projectsData:v2");
-      const cacheTime = localStorage.getItem("projectsDataTime:v2");
+type ProjectsSnapshot = {
+  projectsWithData: ProjectProps[];
+  isLoading: boolean;
+};
 
-      if (cached && cacheTime && Date.now() - Number(cacheTime) < 600000) {
-        try {
-          setProjectsWithData(JSON.parse(cached));
-          setLoading(false);
-          return;
-        } catch {
-          // Corrupted cache; fall through to refetch.
-        }
+const INITIAL_SNAPSHOT: ProjectsSnapshot = {
+  projectsWithData: [],
+  isLoading: true,
+};
+
+let snapshot: ProjectsSnapshot = INITIAL_SNAPSHOT;
+let cachedAt: number | null = null;
+let initializedFromCache = false;
+let inFlight = false;
+const listeners = new Set<() => void>();
+
+function getServerSnapshot(): ProjectsSnapshot {
+  return INITIAL_SNAPSHOT;
+}
+
+function readCachedProjects(): { data: ProjectProps[]; timestamp: number } | null {
+  try {
+    const cached = localStorage.getItem(CACHE_KEY);
+    const cacheTime = localStorage.getItem(CACHE_TIME_KEY);
+    const timestamp = Number(cacheTime);
+
+    if (cached && cacheTime && Date.now() - timestamp < CACHE_TTL_MS) {
+      return { data: JSON.parse(cached) as ProjectProps[], timestamp };
+    }
+  } catch {
+    // Corrupted or unavailable cache; fall through to refetch.
+  }
+
+  return null;
+}
+
+function ensureInitializedFromCache() {
+  if (initializedFromCache) return;
+  initializedFromCache = true;
+
+  const cached = readCachedProjects();
+  if (cached) {
+    snapshot = { projectsWithData: cached.data, isLoading: false };
+    cachedAt = cached.timestamp;
+  }
+}
+
+async function fetchAllProjects(): Promise<ProjectProps[]> {
+  const data = await Promise.all(
+    projects.map(async (project) => {
+      if (project.source === "github") {
+        const repoData = await getRepoData(project.repo);
+
+        return {
+          title: project.title,
+          description: repoData?.description || "No description",
+          language: repoData?.language || "Unknown",
+          link:
+            repoData?.homepage ||
+            repoData?.html_url ||
+            `https://github.com/${project.repo}`,
+          stars: repoData?.stargazers_count ?? 0,
+        };
       }
 
-      const data = await Promise.all(
-        projects.map(async (project) => {
-          if (project.source === "github") {
-            const repoData = await getRepoData(project.repo);
+      const [repo, stars] = await Promise.all([
+        getTangledRepo(project.repoDid),
+        getTangledStars(project.repoDid),
+      ]);
 
-            return {
-              title: project.title,
-              description: repoData?.description || "No description",
-              language: repoData?.language || "Unknown",
-              link:
-                repoData?.homepage ||
-                repoData?.html_url ||
-                `https://github.com/${project.repo}`,
-              stars: repoData?.stargazers_count ?? 0,
-            };
-          }
+      return {
+        title: project.title,
+        description: repo?.description || "No description",
+        language: project.language,
+        link: repo?.website || `https://tangled.org/${project.repo}`,
+        stars,
+      };
+    }),
+  );
 
-          const [repo, stars] = await Promise.all([
-            getTangledRepo(project.repoDid),
-            getTangledStars(project.repoDid),
-          ]);
+  return data.sort((a, b) => b.stars - a.stars);
+}
 
-          return {
-            title: project.title,
-            description: repo?.description || "No description",
-            language: project.language,
-            link: repo?.website || `https://tangled.org/${project.repo}`,
-            stars,
-          };
-        }),
-      );
+async function refreshProjects() {
+  if (inFlight) return;
+  inFlight = true;
 
-      const sorted = data.sort((a, b) => b.stars - a.stars);
+  try {
+    const sorted = await fetchAllProjects();
+    const now = Date.now();
 
-      localStorage.setItem("projectsData:v2", JSON.stringify(sorted));
-      localStorage.setItem("projectsDataTime:v2", String(Date.now()));
-
-      setProjectsWithData(sorted);
-      setLoading(false);
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(sorted));
+      localStorage.setItem(CACHE_TIME_KEY, String(now));
+    } catch {
+      // Ignore storage write errors (e.g., private browsing quota).
     }
 
-    fetchData();
-  }, []);
+    cachedAt = now;
+    snapshot = { projectsWithData: sorted, isLoading: false };
+    for (const listener of listeners) {
+      listener();
+    }
+  } finally {
+    inFlight = false;
+  }
+}
 
-  return { projectsWithData, isLoading };
+function getSnapshot(): ProjectsSnapshot {
+  ensureInitializedFromCache();
+  return snapshot;
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  ensureInitializedFromCache();
+
+  const isStale = cachedAt === null || Date.now() - cachedAt >= CACHE_TTL_MS;
+  if (isStale) {
+    void refreshProjects();
+  }
+
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export default function useProjects() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
