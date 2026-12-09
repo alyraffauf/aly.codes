@@ -34,7 +34,11 @@ const MONTH_NAMES = [
 
 function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-").map(Number);
-  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+  const monthName = month === undefined ? undefined : MONTH_NAMES[month - 1];
+  if (year === undefined || monthName === undefined || day === undefined) {
+    return isoDate;
+  }
+  return `${monthName} ${day}, ${year}`;
 }
 
 function setFrontmatterField(raw: string, field: string, rawValue: string): string {
@@ -42,10 +46,10 @@ function setFrontmatterField(raw: string, field: string, rawValue: string): stri
   const fieldRegex = new RegExp(`^${field}\\s*=.*$`, "m");
 
   const match = raw.match(/^\+\+\+\n([\s\S]*?)\n\+\+\+/);
-  if (!match) {
+  const block = match?.[1];
+  if (!match || block === undefined) {
     throw new Error("Could not find frontmatter block");
   }
-  const block = match[1];
 
   const newBlock = fieldRegex.test(block)
     ? block.replace(fieldRegex, line)
@@ -56,7 +60,7 @@ function setFrontmatterField(raw: string, field: string, rawValue: string): stri
 
 async function main() {
   const inputArg = process.argv[2];
-  if (!inputArg) {
+  if (inputArg === undefined || inputArg === "") {
     console.error("Usage: bun run generate:cover-image -- <path-to-post.md>");
     process.exit(1);
   }

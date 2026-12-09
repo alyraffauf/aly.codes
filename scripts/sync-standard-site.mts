@@ -55,7 +55,7 @@ async function loadImageBlob(
   const fullPath = path.join(process.cwd(), "public", imagePath);
   const buffer = fs.readFileSync(fullPath);
   const mimeType = MIME_TYPES[path.extname(imagePath).toLowerCase()];
-  if (!mimeType) {
+  if (mimeType === undefined) {
     throw new Error(`Unsupported image type: ${imagePath}`);
   }
 
@@ -119,10 +119,10 @@ function setFrontmatterField(raw: string, field: string, value: string): string 
   const fieldRegex = new RegExp(`^${field}\\s*=.*$`, "m");
 
   const match = raw.match(/^\+\+\+\n([\s\S]*?)\n\+\+\+/);
-  if (!match) {
+  const block = match?.[1];
+  if (!match || block === undefined) {
     throw new Error("Could not find frontmatter block");
   }
-  const block = match[1];
 
   const newBlock = fieldRegex.test(block)
     ? block.replace(fieldRegex, line)
@@ -169,29 +169,8 @@ async function main() {
   );
 
   let publicationUri: string;
-  if (existingPubs.records.length > 0) {
-    const record = existingPubs.records[0];
-    publicationUri = record.uri;
-    await ok(
-      rpc.post("com.atproto.repo.putRecord", {
-        input: {
-          repo: did,
-          collection: PUBLICATION_COLLECTION,
-          rkey: extractRkey(record.uri),
-          record: {
-            $type: PUBLICATION_COLLECTION,
-            url: SITE_URL,
-            name: SITE_NAME,
-            description: SITE_DESCRIPTION,
-            icon,
-            basicTheme: BASIC_THEME,
-            preferences: { showInDiscover: true },
-          },
-        },
-      }),
-    );
-    console.log(`Updated publication record: ${publicationUri}`);
-  } else {
+  const existingRecord = existingPubs.records[0];
+  if (existingRecord === undefined) {
     const created = await ok(
       rpc.post("com.atproto.repo.createRecord", {
         input: {
@@ -211,6 +190,27 @@ async function main() {
     );
     publicationUri = created.uri;
     console.log(`Created publication record: ${publicationUri}`);
+  } else {
+    publicationUri = existingRecord.uri;
+    await ok(
+      rpc.post("com.atproto.repo.putRecord", {
+        input: {
+          repo: did,
+          collection: PUBLICATION_COLLECTION,
+          rkey: extractRkey(existingRecord.uri),
+          record: {
+            $type: PUBLICATION_COLLECTION,
+            url: SITE_URL,
+            name: SITE_NAME,
+            description: SITE_DESCRIPTION,
+            icon,
+            basicTheme: BASIC_THEME,
+            preferences: { showInDiscover: true },
+          },
+        },
+      }),
+    );
+    console.log(`Updated publication record: ${publicationUri}`);
   }
 
   fs.writeFileSync(

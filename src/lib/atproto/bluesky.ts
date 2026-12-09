@@ -29,9 +29,10 @@ export function blueskyPostUrl(data: BlueskyPostData): string {
 const BLUESKY_CODE_BLOCK_REGEX = /```bsky\s*\n(.+?)\n```/g;
 
 export function extractBlueskyEmbedRefs(content: string): string[] {
-  return [...content.matchAll(BLUESKY_CODE_BLOCK_REGEX)].map((match) =>
-    match[1].trim(),
-  );
+  return [...content.matchAll(BLUESKY_CODE_BLOCK_REGEX)].flatMap((match) => {
+    const reference = match[1];
+    return reference === undefined ? [] : [reference.trim()];
+  });
 }
 
 const BLUESKY_PUBLIC_API = "https://public.api.bsky.app";
@@ -133,5 +134,5 @@ export async function getBlueskyPostsByUris(
 
 export async function getBlueskyPost(atUri: string): Promise<BlueskyPostData | null> {
   const [post] = await getBlueskyPostsByUris([atUri]);
-  return post;
+  return post ?? null;
 }

@@ -9,6 +9,7 @@
     "build": "bun run generate:static-files && react-router build",
     "start": "vite preview --outDir build/client",
     "lint": "oxlint --type-aware .",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sync:standard-site": "bun scripts/sync-standard-site.mts",
