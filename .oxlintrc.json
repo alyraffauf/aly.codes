@@ -83,6 +83,8 @@
     "max-nested-callbacks": ["error", 3],
     "max-params": ["error", 3],
     "react/jsx-max-depth": ["error", { "max": 5 }],
+    "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
     "typescript/no-misused-promises": "error",
     "typescript/no-unsafe-assignment": "error",
     "typescript/no-unsafe-member-access": "error",
@@ -174,6 +176,18 @@
       "files": ["scripts/**"],
       "rules": {
         "no-console": "off"
+      }
+    },
+    {
+      "files": ["src/app/components/**"],
+      "rules": {
+        "unicorn/filename-case": ["error", { "case": "pascalCase" }]
+      }
+    },
+    {
+      "files": ["src/hooks/**"],
+      "rules": {
+        "unicorn/filename-case": ["error", { "case": "camelCase" }]
       }
     }
   ],
