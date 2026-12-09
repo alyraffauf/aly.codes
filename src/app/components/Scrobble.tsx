@@ -13,11 +13,17 @@ function formatRelativeTime(createdAt: string) {
     (Date.now() - new Date(createdAt).getTime()) / 60000,
   );
 
-  if (elapsedMinutes < 1) return "just now";
-  if (elapsedMinutes < 60) return `${elapsedMinutes} min ago`;
+  if (elapsedMinutes < 1) {
+    return "just now";
+  }
+  if (elapsedMinutes < 60) {
+    return `${elapsedMinutes} min ago`;
+  }
 
   const elapsedHours = Math.round(elapsedMinutes / 60);
-  if (elapsedHours < 24) return `${elapsedHours} hr ago`;
+  if (elapsedHours < 24) {
+    return `${elapsedHours} hr ago`;
+  }
 
   return `${Math.round(elapsedHours / 24)} days ago`;
 }

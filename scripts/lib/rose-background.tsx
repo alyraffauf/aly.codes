@@ -6,15 +6,19 @@ export const ROSE_STRONG = "rgba(253,164,175,0.7)";
 export const ROSE_SOFT = "rgba(254,205,211,0.85)";
 
 export async function loadQuicksandBold(): Promise<ArrayBuffer> {
-  const css = await fetch(
+  const cssResponse = await fetch(
     "https://fonts.googleapis.com/css2?family=Quicksand:wght@700",
     { headers: { "User-Agent": "Mozilla/4.0" } },
-  ).then((res) => res.text());
+  );
+  const css = await cssResponse.text();
 
   const fontUrl = css.match(/src: url\(([^)]+)\) format\('truetype'\)/)?.[1];
-  if (!fontUrl) throw new Error("Could not resolve Quicksand font URL");
+  if (!fontUrl) {
+    throw new Error("Could not resolve Quicksand font URL");
+  }
 
-  return fetch(fontUrl).then((res) => res.arrayBuffer());
+  const fontResponse = await fetch(fontUrl);
+  return fontResponse.arrayBuffer();
 }
 
 export function RoseBackground({

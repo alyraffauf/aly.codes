@@ -2,6 +2,14 @@ import { useState } from "react";
 import type Hls from "hls.js";
 import { Play } from "lucide-react";
 
+async function startPlayback(video: HTMLVideoElement): Promise<void> {
+  try {
+    await video.play();
+  } catch {
+    // Ignore autoplay rejections.
+  }
+}
+
 export function BlueskyVideoPlayer({
   playlist,
   thumbnail,
@@ -12,11 +20,13 @@ export function BlueskyVideoPlayer({
   const [playing, setPlaying] = useState(false);
 
   function attachVideo(video: HTMLVideoElement | null) {
-    if (!video) return;
+    if (!video) {
+      return;
+    }
 
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = playlist;
-      void video.play().catch(() => {});
+      void startPlayback(video);
       return () => {
         video.pause();
         video.removeAttribute("src");
@@ -27,14 +37,18 @@ export function BlueskyVideoPlayer({
     let hls: Hls | undefined;
     let cancelled = false;
 
-    import("hls.js").then(({ default: Hls }) => {
-      if (cancelled) return;
-      if (!Hls.isSupported()) return;
-      hls = new Hls();
+    async function loadHls(target: HTMLVideoElement) {
+      const { default: HlsModule } = await import("hls.js");
+      if (cancelled || !HlsModule.isSupported()) {
+        return;
+      }
+      hls = new HlsModule();
       hls.loadSource(playlist);
-      hls.attachMedia(video);
-      void video.play().catch(() => {});
-    });
+      hls.attachMedia(target);
+      await startPlayback(target);
+    }
+
+    void loadHls(video);
 
     return () => {
       cancelled = true;

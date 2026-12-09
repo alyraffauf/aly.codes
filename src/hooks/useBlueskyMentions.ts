@@ -28,14 +28,18 @@ function getServerSnapshot(): UseBlueskyMentionsResult {
 
 function getMentionsStore(subject: string): MentionsStore {
   const existing = stores.get(subject);
-  if (existing) return existing;
+  if (existing) {
+    return existing;
+  }
 
   let snapshot: UseBlueskyMentionsResult = INITIAL_SNAPSHOT;
   const listeners = new Set<() => void>();
   let inFlight = false;
 
   async function load() {
-    if (inFlight) return;
+    if (inFlight) {
+      return;
+    }
     inFlight = true;
 
     try {

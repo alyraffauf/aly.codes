@@ -45,7 +45,9 @@ function readCachedProjects(): { data: ProjectProps[]; timestamp: number } | nul
 }
 
 function ensureInitializedFromCache() {
-  if (initializedFromCache) return;
+  if (initializedFromCache) {
+    return;
+  }
   initializedFromCache = true;
 
   const cached = readCachedProjects();
@@ -92,7 +94,9 @@ async function fetchAllProjects(): Promise<ProjectProps[]> {
 }
 
 async function refreshProjects() {
-  if (inFlight) return;
+  if (inFlight) {
+    return;
+  }
   inFlight = true;
 
   try {

@@ -11,7 +11,9 @@ const identityPromises = new Map<string, Promise<AtprotoIdentity | null>>();
 
 export function getAtprotoIdentity(did: Did): Promise<AtprotoIdentity | null> {
   const cachedIdentity = identityPromises.get(did);
-  if (cachedIdentity) return cachedIdentity;
+  if (cachedIdentity) {
+    return cachedIdentity;
+  }
 
   const identityPromise = resolveAtprotoIdentity(did);
   identityPromises.set(did, identityPromise);

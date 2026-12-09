@@ -39,7 +39,9 @@ export async function getRecentRocksky(
   pds: string | null,
   limit = 4,
 ): Promise<RockskyScrobbleRecord[]> {
-  if (!pds) return [];
+  if (!pds) {
+    return [];
+  }
 
   try {
     const response = await createAtprotoClient(pds).get(
@@ -54,7 +56,9 @@ export async function getRecentRocksky(
       },
     );
 
-    if (!response.ok) return [];
+    if (!response.ok) {
+      return [];
+    }
 
     const data = response.data as ListRecordsResponse;
 

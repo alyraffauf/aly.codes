@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "promise"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -57,6 +57,27 @@
     ],
     "oxc/no-const-enum": "error",
     "typescript/no-namespace": "error",
+    "promise/prefer-await-to-then": ["error", { "strict": true }],
+    "promise/avoid-new": "error",
+    "func-style": ["error", "declaration", { "allowTypeAnnotation": true }],
+    "unicorn/no-array-for-each": "error",
+    "unicorn/no-array-reduce": "error",
+    "prefer-const": "error",
+    "no-var": "error",
+    "no-param-reassign": "error",
+    "eqeqeq": "error",
+    "curly": "error",
+    "no-else-return": "error",
+    "no-nested-ternary": "error",
+    "no-negated-condition": "error",
+    "no-console": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "unicorn/prefer-string-replace-all": "error",
+    "unicorn/prefer-string-slice": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-number-properties": "error",
+    "prefer-template": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -132,6 +153,12 @@
       ],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
       }
     }
   ],

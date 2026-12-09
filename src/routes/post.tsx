@@ -22,7 +22,9 @@ type PostProps = {
 
 export async function loader({ params }: { params: { slug?: string } }) {
   const post = params.slug ? getPostBySlug(params.slug) : undefined;
-  if (!post) throw new Response("Not Found", { status: 404 });
+  if (!post) {
+    throw new Response("Not Found", { status: 404 });
+  }
 
   const blueskyRefs = extractBlueskyEmbedRefs(post.content);
   const fetchedPosts = await Promise.all(blueskyRefs.map(getBlueskyPost));
@@ -33,7 +35,9 @@ export async function loader({ params }: { params: { slug?: string } }) {
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
-  if (!loaderData) return [{ title: "Post not found · Aly Raffauf" }];
+  if (!loaderData) {
+    return [{ title: "Post not found · Aly Raffauf" }];
+  }
 
   const { post } = loaderData;
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;
@@ -79,7 +83,7 @@ export default function PostRoute({ loaderData }: PostProps) {
       name: "Aly Raffauf",
     },
     ...(coverUrl ? { image: coverUrl } : {}),
-  }).replace(/</g, "\\u003c");
+  }).replaceAll("<", "\\u003c");
 
   return (
     <article>

@@ -90,7 +90,9 @@ function parseBlueskyPostView(post: BlueskyPostView): BlueskyPostData | null {
 export async function getBlueskyPostsByUris(
   atUris: string[],
 ): Promise<(BlueskyPostData | null)[]> {
-  if (atUris.length === 0) return [];
+  if (atUris.length === 0) {
+    return [];
+  }
 
   const found = new Map<string, BlueskyPostData>();
 
@@ -116,7 +118,9 @@ export async function getBlueskyPostsByUris(
   for (const posts of batchResults) {
     for (const post of posts) {
       const parsed = parseBlueskyPostView(post);
-      if (parsed) found.set(parsed.uri, parsed);
+      if (parsed) {
+        found.set(parsed.uri, parsed);
+      }
     }
   }
 

@@ -34,7 +34,9 @@ export function getAllPosts(limit?: number): Post[] {
         },
       });
 
-      if (data.draft === true) return [];
+      if (data.draft === true) {
+        return [];
+      }
 
       return [
         {
@@ -56,5 +58,5 @@ export function getAllPosts(limit?: number): Post[] {
 }
 
 export function getPostBySlug(slug: string): Post | undefined {
-  return getAllPosts().find((post) => post.slug == slug);
+  return getAllPosts().find((post) => post.slug === slug);
 }
