@@ -33,6 +33,7 @@ export async function fetchBacklinks(
     const pageSize = Math.min(PAGE_SIZE, remaining);
     if (pageSize <= 0) break;
 
+    // oxlint-disable-next-line no-await-in-loop -- cursor pagination requires awaiting each page sequentially
     const response = await createAtprotoClient(CONSTELLATION).get(
       "blue.microcosm.links.getBacklinks",
       {

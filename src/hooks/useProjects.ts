@@ -88,7 +88,7 @@ async function fetchAllProjects(): Promise<ProjectProps[]> {
     }),
   );
 
-  return data.sort((a, b) => b.stars - a.stars);
+  return data.toSorted((a, b) => b.stars - a.stars);
 }
 
 async function refreshProjects() {

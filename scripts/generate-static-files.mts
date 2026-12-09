@@ -46,19 +46,19 @@ ${items}
 
 function generateSitemap(): string {
   const pages = [
-    { path: "/", lastModified: undefined },
-    { path: "/blog/", lastModified: undefined },
-    { path: "/projects/", lastModified: undefined },
+    { pathname: "/", lastModified: undefined },
+    { pathname: "/blog/", lastModified: undefined },
+    { pathname: "/projects/", lastModified: undefined },
     ...getAllPosts().map((post) => ({
-      path: `/blog/${post.slug}/`,
+      pathname: `/blog/${post.slug}/`,
       lastModified: post.date,
     })),
   ];
 
   const urls = pages
     .map(
-      ({ path, lastModified }) => `  <url>
-    <loc>${SITE_URL}${path}</loc>${
+      ({ pathname, lastModified }) => `  <url>
+    <loc>${SITE_URL}${pathname}</loc>${
       lastModified
         ? `
     <lastmod>${lastModified}</lastmod>`

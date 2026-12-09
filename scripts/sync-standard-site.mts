@@ -70,6 +70,7 @@ async function loadImageBlob(
   while (resized.length > MAX_BLOB_BYTES && quality >= 20) {
     let pipeline = sharp(buffer).webp({ quality });
     if (width) pipeline = pipeline.resize({ width, withoutEnlargement: true });
+    // oxlint-disable-next-line no-await-in-loop -- re-encoding shrinks iteratively until under MAX_BLOB_BYTES
     resized = await pipeline.toBuffer();
     quality -= 15;
     if (width) width = Math.round(width * 0.85);
@@ -199,7 +200,7 @@ async function main() {
 
   const filenames = fs.readdirSync(POSTS_DIR).filter((name) => name.endsWith(".md"));
 
-  for (const filename of filenames) {
+  async function syncPost(filename: string) {
     const fullPath = path.join(POSTS_DIR, filename);
     const raw = fs.readFileSync(fullPath, "utf8");
     const { data, content } = matter(raw, {
@@ -208,7 +209,7 @@ async function main() {
       engines: { toml: toml.parse.bind(toml) },
     });
 
-    if (data.draft === true) continue;
+    if (data.draft === true) return;
 
     const slug = filename.replace(/\.md$/, "");
 
@@ -255,6 +256,11 @@ async function main() {
       fs.writeFileSync(fullPath, setFrontmatterField(raw, "atUri", documentUri));
       console.log(`Created document record for ${slug}: ${documentUri}`);
     }
+  }
+
+  for (const filename of filenames) {
+    // oxlint-disable-next-line no-await-in-loop -- sync posts sequentially to avoid PDS rate limits
+    await syncPost(filename);
   }
 }
 

@@ -1,8 +1,8 @@
-import { isValidElement } from "react";
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
-import BlueskyEmbedCard from "@/app/components/BlueskyEmbedCard";
+import { BlueskyEmbedContext } from "@/app/components/BlueskyEmbedContext";
 import BlueskyMentions from "@/app/components/BlueskyMentions";
+import PostMarkdownPre from "@/app/components/PostMarkdownPre";
 import { ATPROTO_DID } from "@/config/atproto";
 import {
   extractBlueskyEmbedRefs,
@@ -10,6 +10,8 @@ import {
   type BlueskyPostData,
 } from "@/lib/atproto/bluesky";
 import { getPostBySlug, type Post } from "@/lib/content/posts";
+
+const postMarkdownComponents = { pre: PostMarkdownPre };
 
 type PostLoaderData = {
   post: Post;
@@ -102,25 +104,11 @@ export default function PostRoute({ loaderData }: PostProps) {
       )}
 
       <div className="prose max-w-none prose-a:text-rose-700 prose-a:hover:underline prose-code:text-zinc-800 prose-pre:bg-rose-300 prose-pre:text-zinc-100 prose-hr:border-2 prose-hr:border-rose-300 prose-blockquote:border-l-2 prose-blockquote:border-rose-300 prose-li:marker:text-rose-400">
-        <ReactMarkdown
-          components={{
-            pre({ children }) {
-              const child = Array.isArray(children) ? children[0] : children;
-              if (
-                isValidElement<{ className?: string; children?: string }>(child) &&
-                child.props.className?.includes("language-bsky")
-              ) {
-                const reference = String(child.props.children).trim();
-                return (
-                  <BlueskyEmbedCard data={blueskyDataByRef.get(reference) ?? null} />
-                );
-              }
-              return <pre>{children}</pre>;
-            },
-          }}
-        >
-          {post.content}
-        </ReactMarkdown>
+        <BlueskyEmbedContext value={blueskyDataByRef}>
+          <ReactMarkdown components={postMarkdownComponents}>
+            {post.content}
+          </ReactMarkdown>
+        </BlueskyEmbedContext>
       </div>
 
       {post.atUri && <BlueskyMentions subject={post.atUri} />}
