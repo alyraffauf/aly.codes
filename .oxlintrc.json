@@ -9,14 +9,37 @@
   "rules": {
     "jsx-a11y/media-has-caption": "warn",
     "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/function-component-definition": [
+      "error",
+      {
+        "namedComponents": "function-declaration",
+        "unnamedComponents": "arrow-function"
+      }
+    ],
+    "react/no-multi-comp": "error",
+    "react/hook-use-state": "error",
+    "react/button-has-type": "error",
+    "react/jsx-boolean-value": ["error", "never"],
+    "react/jsx-curly-brace-presence": [
+      "error",
+      { "props": "never", "children": "never" }
+    ],
+    "react/jsx-fragments": ["error", "syntax"],
+    "react/self-closing-comp": "error",
     "no-restricted-imports": [
       "error",
       {
         "paths": [
           {
             "name": "react",
-            "importNames": ["useEffect"],
-            "message": "Avoid useEffect. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+            "importNames": ["useEffect", "useLayoutEffect", "useInsertionEffect"],
+            "message": "Avoid effect hooks. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+          },
+          {
+            "name": "react",
+            "importNames": ["useMemo", "useCallback", "memo"],
+            "message": "Avoid manual memoization. React Compiler handles memoization automatically."
           }
         ]
       }
@@ -25,7 +48,27 @@
       "error",
       {
         "property": "useEffect",
-        "message": "Avoid useEffect. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+        "message": "Avoid effect hooks. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+      },
+      {
+        "property": "useLayoutEffect",
+        "message": "Avoid effect hooks. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+      },
+      {
+        "property": "useInsertionEffect",
+        "message": "Avoid effect hooks. Prefer ref callbacks, useSyncExternalStore, event handlers, or deriving state during render."
+      },
+      {
+        "property": "useMemo",
+        "message": "Avoid manual memoization. React Compiler handles memoization automatically."
+      },
+      {
+        "property": "useCallback",
+        "message": "Avoid manual memoization. React Compiler handles memoization automatically."
+      },
+      {
+        "property": "memo",
+        "message": "Avoid manual memoization. React Compiler handles memoization automatically."
       }
     ]
   },
