@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { ProjectProps } from "@/app/components/Project";
 import { projects } from "@/content/projects";
+import type { GithubProject, TangledProject } from "@/content/projects";
 import { getRepoData } from "@/lib/providers/github";
 import { getTangledRepo, getTangledStars } from "@/lib/providers/tangled";
 
@@ -32,22 +33,17 @@ function nonEmpty(value: string | null | undefined): string | undefined {
   return value !== null && value !== undefined && value !== "" ? value : undefined;
 }
 
+const REQUIRED_PROJECT_STRING_KEYS = ["title", "description", "language", "link"];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
 function isProjectProps(value: unknown): value is ProjectProps {
-  if (typeof value !== "object" || value === null) {
+  if (!isRecord(value) || typeof value.stars !== "number") {
     return false;
   }
-  return (
-    "title" in value &&
-    typeof value.title === "string" &&
-    "description" in value &&
-    typeof value.description === "string" &&
-    "language" in value &&
-    typeof value.language === "string" &&
-    "link" in value &&
-    typeof value.link === "string" &&
-    "stars" in value &&
-    typeof value.stars === "number"
-  );
+  return REQUIRED_PROJECT_STRING_KEYS.every((key) => typeof value[key] === "string");
 }
 
 function readCachedProjects(): { data: ProjectProps[]; timestamp: number } | null {
@@ -87,37 +83,52 @@ function ensureInitializedFromCache() {
   }
 }
 
-async function fetchAllProjects(): Promise<ProjectProps[]> {
+type FetchedProject = ProjectProps & { stars: number };
+
+async function fetchGithubProject(project: GithubProject): Promise<FetchedProject> {
+  const fallbackLink = `https://github.com/${project.repo}`;
+  const repoData = await getRepoData(project.repo);
+  if (!repoData) {
+    return {
+      title: project.title,
+      description: "No description",
+      language: "Unknown",
+      link: fallbackLink,
+      stars: 0,
+    };
+  }
+
+  return {
+    title: project.title,
+    description: nonEmpty(repoData.description) ?? "No description",
+    language: nonEmpty(repoData.language) ?? "Unknown",
+    link: nonEmpty(repoData.homepage) ?? nonEmpty(repoData.html_url) ?? fallbackLink,
+    stars: repoData.stargazers_count,
+  };
+}
+
+async function fetchTangledProject(project: TangledProject): Promise<FetchedProject> {
+  const [repo, stars] = await Promise.all([
+    getTangledRepo(project.repoDid),
+    getTangledStars(project.repoDid),
+  ]);
+
+  return {
+    title: project.title,
+    description: nonEmpty(repo?.description) ?? "No description",
+    language: project.language,
+    link: nonEmpty(repo?.website) ?? `https://tangled.org/${project.repo}`,
+    stars,
+  };
+}
+
+async function fetchAllProjects(): Promise<FetchedProject[]> {
   const data = await Promise.all(
-    projects.map(async (project) => {
-      if (project.source === "github") {
-        const repoData = await getRepoData(project.repo);
-
-        return {
-          title: project.title,
-          description: nonEmpty(repoData?.description) ?? "No description",
-          language: nonEmpty(repoData?.language) ?? "Unknown",
-          link:
-            nonEmpty(repoData?.homepage) ??
-            nonEmpty(repoData?.html_url) ??
-            `https://github.com/${project.repo}`,
-          stars: repoData?.stargazers_count ?? 0,
-        };
-      }
-
-      const [repo, stars] = await Promise.all([
-        getTangledRepo(project.repoDid),
-        getTangledStars(project.repoDid),
-      ]);
-
-      return {
-        title: project.title,
-        description: nonEmpty(repo?.description) ?? "No description",
-        language: project.language,
-        link: nonEmpty(repo?.website) ?? `https://tangled.org/${project.repo}`,
-        stars,
-      };
-    }),
+    projects.map((project) =>
+      project.source === "github"
+        ? fetchGithubProject(project)
+        : fetchTangledProject(project),
+    ),
   );
 
   return data.toSorted((a, b) => b.stars - a.stars);

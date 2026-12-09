@@ -37,6 +37,34 @@ export async function loader({ params }: { params: { slug?: string } }) {
   return { post, blueskyPosts };
 }
 
+function postCoverUrl(post: Post): string | undefined {
+  return post.cover !== undefined && post.cover !== ""
+    ? `https://aly.codes/${post.cover}`
+    : undefined;
+}
+
+function buildPostSchema(
+  post: Post,
+  canonicalUrl: string,
+  coverUrl: string | undefined,
+): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    author: {
+      "@id": "https://aly.codes/#aly-raffauf",
+      "@type": "Person",
+      name: "Aly Raffauf",
+    },
+    ...(coverUrl === undefined ? {} : { image: coverUrl }),
+  }).replaceAll("<", "\\u003c");
+}
+
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) {
     return [{ title: "Post not found · Aly Raffauf" }];
@@ -44,10 +72,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
 
   const { post } = loaderData;
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;
-  const coverUrl =
-    post.cover !== undefined && post.cover !== ""
-      ? `https://aly.codes/${post.cover}`
-      : undefined;
+  const coverUrl = postCoverUrl(post);
 
   return [
     { title: `${post.title} · Aly Raffauf` },
@@ -76,25 +101,10 @@ export default function PostRoute({ loaderData }: PostProps) {
   const { post } = loaderData;
   const blueskyDataByRef = new Map(loaderData.blueskyPosts);
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;
-  const coverUrl =
-    post.cover !== undefined && post.cover !== ""
-      ? `https://aly.codes/${post.cover}`
-      : undefined;
-  const postSchema = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    url: canonicalUrl,
-    mainEntityOfPage: canonicalUrl,
-    author: {
-      "@id": "https://aly.codes/#aly-raffauf",
-      "@type": "Person",
-      name: "Aly Raffauf",
-    },
-    ...(coverUrl === undefined ? {} : { image: coverUrl }),
-  }).replaceAll("<", "\\u003c");
+  const coverUrl = postCoverUrl(post);
+  const postSchema = buildPostSchema(post, canonicalUrl, coverUrl);
+  const atUri = post.atUri ?? "";
+  const cover = post.hideCover === true ? "" : (post.cover ?? "");
 
   return (
     <article>
@@ -102,15 +112,13 @@ export default function PostRoute({ loaderData }: PostProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: postSchema }}
       />
-      {post.atUri !== undefined && post.atUri !== "" && (
-        <link rel="site.standard.document" href={post.atUri} />
-      )}
+      {atUri !== "" && <link rel="site.standard.document" href={atUri} />}
       <h1 className="mb-2 text-2xl font-semibold">{post.title}</h1>
       <p className="mb-8 text-sm text-zinc-600">{post.date}</p>
 
-      {post.cover !== undefined && post.cover !== "" && post.hideCover !== true && (
+      {cover !== "" && (
         <img
-          src={`/${post.cover}`}
+          src={`/${cover}`}
           alt={post.title}
           width={800}
           height={400}
@@ -126,9 +134,7 @@ export default function PostRoute({ loaderData }: PostProps) {
         </BlueskyEmbedContext>
       </div>
 
-      {post.atUri !== undefined && post.atUri !== "" && (
-        <BlueskyMentions subject={post.atUri} />
-      )}
+      {atUri !== "" && <BlueskyMentions subject={atUri} />}
     </article>
   );
 }

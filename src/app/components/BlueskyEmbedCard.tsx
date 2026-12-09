@@ -2,7 +2,7 @@ import { Heart, MessageCircle, Repeat2 } from "lucide-react";
 import { FaBluesky } from "react-icons/fa6";
 import { blueskyPostUrl } from "@/lib/atproto/bluesky";
 import type { BlueskyPostData } from "@/lib/atproto/bluesky";
-import { BlueskyVideoPlayer } from "./BlueskyVideoPlayer";
+import { BlueskyEmbedMedia } from "./BlueskyEmbedMedia";
 
 function formatDate(iso: string): string {
   if (!iso) {
@@ -25,6 +25,8 @@ export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
   }
 
   const url = blueskyPostUrl(data);
+  const authorName = data.author.displayName ?? data.author.handle;
+  const avatar = data.author.avatar ?? "";
 
   return (
     <div className="not-prose my-6 flex flex-col gap-3 rounded-lg border-2 border-rose-200 bg-rose-50 p-4">
@@ -35,19 +37,17 @@ export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
         className="flex flex-col gap-3 no-underline"
       >
         <div className="flex items-center gap-3">
-          {data.author.avatar !== undefined && data.author.avatar !== "" && (
+          {avatar !== "" && (
             <img
-              src={data.author.avatar}
-              alt={data.author.displayName ?? data.author.handle}
+              src={avatar}
+              alt={authorName}
               width={40}
               height={40}
               className="rounded-full"
             />
           )}
           <div className="flex flex-col leading-tight">
-            <span className="font-semibold text-zinc-900">
-              {data.author.displayName ?? data.author.handle}
-            </span>
+            <span className="font-semibold text-zinc-900">{authorName}</span>
             <span className="text-sm text-zinc-500">@{data.author.handle}</span>
           </div>
           <FaBluesky className="ml-auto h-5 w-5 shrink-0 text-rose-400" />
@@ -56,27 +56,7 @@ export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
         <p className="whitespace-pre-line text-zinc-800">{data.text}</p>
       </a>
 
-      {data.embed?.type === "images" && (
-        <div className="grid grid-cols-2 gap-2">
-          {data.embed.images.map((image) => (
-            <img
-              key={image.thumb}
-              src={image.thumb}
-              alt={image.alt}
-              width={400}
-              height={300}
-              className="rounded-md object-cover"
-            />
-          ))}
-        </div>
-      )}
-
-      {data.embed?.type === "video" && (
-        <BlueskyVideoPlayer
-          playlist={data.embed.playlist}
-          thumbnail={data.embed.thumbnail}
-        />
-      )}
+      <BlueskyEmbedMedia embed={data.embed} />
 
       <a
         href={url}

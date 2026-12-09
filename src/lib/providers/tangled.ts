@@ -31,6 +31,25 @@ export async function getTangledStars(repoDid: string): Promise<number> {
   }
 }
 
+function parseTangledManifest(
+  data: unknown,
+  repoDid: string,
+): TangledRepoRecord | null {
+  if (
+    !isRecord(data) ||
+    data.uri !== `at://${repoDid}/org.tangled.repo.manifest/self` ||
+    !isRecord(data.value) ||
+    data.value.$type !== "org.tangled.repo.manifest"
+  ) {
+    return null;
+  }
+  return {
+    description:
+      typeof data.value.description === "string" ? data.value.description : undefined,
+    website: typeof data.value.website === "string" ? data.value.website : undefined,
+  };
+}
+
 export async function getTangledRepo(
   repoDid: string,
 ): Promise<TangledRepoRecord | null> {
@@ -43,19 +62,7 @@ export async function getTangledRepo(
       return null;
     }
     const data: unknown = await response.json();
-    if (
-      !isRecord(data) ||
-      data.uri !== `at://${repoDid}/org.tangled.repo.manifest/self` ||
-      !isRecord(data.value) ||
-      data.value.$type !== "org.tangled.repo.manifest"
-    ) {
-      return null;
-    }
-    return {
-      description:
-        typeof data.value.description === "string" ? data.value.description : undefined,
-      website: typeof data.value.website === "string" ? data.value.website : undefined,
-    };
+    return parseTangledManifest(data, repoDid);
   } catch {
     return null;
   }
