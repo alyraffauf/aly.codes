@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Play } from "lucide-react";
 
 export default function BlueskyVideoPlayer({
@@ -10,39 +10,36 @@ export default function BlueskyVideoPlayer({
 }) {
   const [playing, setPlaying] = useState(false);
 
-  const attachVideo = useCallback(
-    (video: HTMLVideoElement | null) => {
-      if (!video) return;
+  function attachVideo(video: HTMLVideoElement | null) {
+    if (!video) return;
 
-      if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = playlist;
-        void video.play().catch(() => {});
-        return () => {
-          video.pause();
-          video.removeAttribute("src");
-          video.load();
-        };
-      }
-
-      let hls: import("hls.js").default | undefined;
-      let cancelled = false;
-
-      import("hls.js").then(({ default: Hls }) => {
-        if (cancelled) return;
-        if (!Hls.isSupported()) return;
-        hls = new Hls();
-        hls.loadSource(playlist);
-        hls.attachMedia(video);
-        void video.play().catch(() => {});
-      });
-
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = playlist;
+      void video.play().catch(() => {});
       return () => {
-        cancelled = true;
-        hls?.destroy();
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
       };
-    },
-    [playlist],
-  );
+    }
+
+    let hls: import("hls.js").default | undefined;
+    let cancelled = false;
+
+    import("hls.js").then(({ default: Hls }) => {
+      if (cancelled) return;
+      if (!Hls.isSupported()) return;
+      hls = new Hls();
+      hls.loadSource(playlist);
+      hls.attachMedia(video);
+      void video.play().catch(() => {});
+    });
+
+    return () => {
+      cancelled = true;
+      hls?.destroy();
+    };
+  }
 
   if (!playing) {
     return (

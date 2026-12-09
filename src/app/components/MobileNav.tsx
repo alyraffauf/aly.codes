@@ -12,6 +12,7 @@ export default function MobileNav({ links }: MobileNavProps) {
   return (
     <>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="text-2xl"
         aria-label="Toggle menu"
