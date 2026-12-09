@@ -41,26 +41,23 @@ export default function Home({ loaderData }: HomeProps): ReactElement {
   return (
     <>
       <section className="mb-12">
-        <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
+        <div className="flex flex-col items-center gap-6 md:flex-row md:items-stretch">
           <img
             src="/profile.jpg"
             alt="Aly Raffauf"
-            width={240}
-            height={240}
-            className="rounded-lg"
+            width={256}
+            height={256}
+            className="h-60 w-60 shrink-0 rounded-lg object-cover md:h-auto md:w-64"
           />
-          <div className="flex flex-col gap-4">
-            <div className="prose max-w-none prose-a:text-rose-700 prose-a:hover:underline">
+          <div className="flex w-full flex-1 flex-col justify-between gap-4">
+            <div className="prose max-w-none prose-p:my-2.5 prose-p:first:mt-0 prose-p:last:mb-0 prose-a:text-rose-700 prose-a:hover:underline">
               <ReactMarkdown components={markdownComponents}>
                 {loaderData.aboutContent}
               </ReactMarkdown>
             </div>
+            <SocialLinkList />
           </div>
         </div>
-      </section>
-
-      <section className="mb-12">
-        <SocialLinkList />
       </section>
 
       <section className="mb-12">

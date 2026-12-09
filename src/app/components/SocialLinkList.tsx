@@ -4,7 +4,7 @@ import { socialLinks } from "@/content/social";
 
 export function SocialLinkList(): ReactElement {
   return (
-    <div className="grid grid-cols-5 gap-4">
+    <div className="grid grid-cols-5 gap-3">
       {socialLinks.map((link) => (
         <SocialLink
           key={link.href}
