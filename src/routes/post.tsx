@@ -32,7 +32,7 @@ export async function loader({ params }: { params: { slug?: string } }) {
   const blueskyRefs = extractBlueskyEmbedRefs(post.content);
   const fetchedPosts = await Promise.all(blueskyRefs.map(getBlueskyPost));
   const blueskyPosts: [string, BlueskyPostData | null][] = blueskyRefs.map(
-    (reference, index) => [reference, fetchedPosts[index]],
+    (reference, index) => [reference, fetchedPosts[index] ?? null],
   );
   return { post, blueskyPosts };
 }

@@ -19,7 +19,7 @@ function getLanguageColor(language: string): string {
     CSS: "bg-purple-200",
   };
 
-  return colors[language] || "bg-zinc-500";
+  return colors[language] ?? "bg-zinc-500";
 }
 
 export function Project({ title, description, language, link, stars }: ProjectProps) {
