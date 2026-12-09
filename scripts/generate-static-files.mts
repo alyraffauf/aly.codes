@@ -7,14 +7,16 @@ import { getAllPosts } from "../src/lib/content/posts";
 const SITE_URL = "https://aly.codes";
 const publicDirectory = path.join(process.cwd(), "public");
 
+const XML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&apos;",
+};
+
 function escapeXml(text: string): string {
-  return text.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[
-        character
-      ]!,
-  );
+  return text.replace(/[&<>"']/g, (character) => XML_ENTITIES[character] ?? character);
 }
 
 function generateRss(): string {

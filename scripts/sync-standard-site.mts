@@ -79,6 +79,14 @@ async function loadImageBlob(
   return { data: resized, mimeType: "image/webp" };
 }
 
+function extractRkey(atUri: string): string {
+  const rkey = atUri.split("/").at(-1);
+  if (!rkey) {
+    throw new Error(`Invalid AT URI: ${atUri}`);
+  }
+  return rkey;
+}
+
 function createUploadBlob(data: Uint8Array, mimeType: string): Blob {
   const bytes = new Uint8Array(data.byteLength);
   bytes.set(data);
@@ -157,7 +165,7 @@ async function main() {
         input: {
           repo: did,
           collection: PUBLICATION_COLLECTION,
-          rkey: record.uri.split("/").pop()!,
+          rkey: extractRkey(record.uri),
           record: {
             $type: PUBLICATION_COLLECTION,
             url: SITE_URL,
@@ -238,7 +246,7 @@ async function main() {
 
     let documentUri: string;
     if (data.atUri) {
-      const rkey = data.atUri.split("/").pop()!;
+      const rkey = extractRkey(data.atUri);
       await ok(
         rpc.post("com.atproto.repo.putRecord", {
           input: { repo: did, collection: DOCUMENT_COLLECTION, rkey, record },

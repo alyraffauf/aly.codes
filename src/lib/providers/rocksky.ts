@@ -27,11 +27,11 @@ export type RockskyArtist = {
 };
 
 type ListRecordsResponse = {
-  records: Array<{
+  records: {
     uri: string;
     cid: string;
     value: RockskyScrobbleRecord;
-  }>;
+  }[];
   cursor?: string;
 };
 

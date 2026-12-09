@@ -40,6 +40,23 @@
     "import/no-namespace": "error",
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "oxc/no-barrel-file": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/array-type": ["error", { "default": "array" }],
+    "typescript/consistent-indexed-object-style": ["error", "record"],
+    "typescript/consistent-generic-constructors": ["error", "constructor"],
+    "typescript/method-signature-style": ["error", "property"],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-expect-error": "allow-with-description",
+        "ts-ignore": true,
+        "ts-nocheck": true
+      }
+    ],
+    "oxc/no-const-enum": "error",
+    "typescript/no-namespace": "error",
     "no-restricted-imports": [
       "error",
       {
