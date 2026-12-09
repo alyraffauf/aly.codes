@@ -66,7 +66,8 @@ async function loadImageBlob(
   // Standard.site blob fields (coverImage, icon) must be under 1MB;
   // re-encode oversized images as webp at shrinking quality/size until they fit.
   let quality = 80;
-  let width = (await sharp(buffer).metadata()).width;
+  const metadata = await sharp(buffer).metadata();
+  let width = metadata.width;
   let resized: Uint8Array = buffer;
   while (resized.length > MAX_BLOB_BYTES && quality >= 20) {
     let pipeline = sharp(buffer).webp({ quality });
