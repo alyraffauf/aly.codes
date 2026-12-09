@@ -1,7 +1,8 @@
+import type { ReactElement } from "react";
 import { Project } from "@/app/components/Project";
 import { useProjects } from "@/hooks/useProjects";
 
-export function ProjectList({ limit }: { limit?: number }) {
+export function ProjectList({ limit }: { limit?: number }): ReactElement {
   const { projectsWithData, isLoading } = useProjects();
 
   if (isLoading) {

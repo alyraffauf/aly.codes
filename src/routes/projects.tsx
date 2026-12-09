@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import ReactMarkdown from "react-markdown";
 import { MarkdownParagraph } from "@/app/components/MarkdownParagraph";
@@ -13,7 +14,7 @@ export const links: LinksFunction = () => [
   { rel: "canonical", href: "https://aly.codes/projects/" },
 ];
 
-export async function loader() {
+export function loader(): { projectsContent: string } {
   return {
     projectsContent: getProjectsContent(),
   };
@@ -25,7 +26,7 @@ type ProjectsProps = {
   loaderData: { projectsContent: string };
 };
 
-export default function Projects({ loaderData }: ProjectsProps) {
+export default function Projects({ loaderData }: ProjectsProps): ReactElement {
   return (
     <>
       <h1 className="mb-4 text-2xl font-semibold">Projects</h1>

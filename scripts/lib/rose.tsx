@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 const ROSE_PATHS = [
   "M17 10h-1a4 4 0 1 1 4-4v.534",
   "M17 6h1a4 4 0 0 1 1.42 7.74l-2.29.87a6 6 0 0 1-5.339-10.68l2.069-1.31",
@@ -14,7 +16,14 @@ type RoseProps = {
   left: number;
 };
 
-export function Rose({ size: roseSize, color, rotate, flip, top, left }: RoseProps) {
+export function Rose({
+  size: roseSize,
+  color,
+  rotate,
+  flip,
+  top,
+  left,
+}: RoseProps): ReactElement {
   // Satori/Yoga only fully resolves absolute position when both width/height
   // and an explicit top+left are set in style; right/bottom offsets fall back
   // to the parent's alignItems/justifyContent instead of the corner intended.

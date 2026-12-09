@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactElement } from "react";
 import type Hls from "hls.js";
 import { Play } from "lucide-react";
 
@@ -16,7 +17,7 @@ export function BlueskyVideoPlayer({
 }: {
   playlist: string;
   thumbnail: string;
-}) {
+}): ReactElement {
   const [playing, setPlaying] = useState(false);
 
   function attachVideo(video: HTMLVideoElement | null): (() => void) | undefined {

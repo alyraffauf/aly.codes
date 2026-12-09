@@ -1,7 +1,12 @@
+import type { ReactElement } from "react";
 import type { BlueskyEmbed } from "@/lib/atproto/bluesky";
 import { BlueskyVideoPlayer } from "./BlueskyVideoPlayer";
 
-export function BlueskyEmbedMedia({ embed }: { embed: BlueskyEmbed }) {
+export function BlueskyEmbedMedia({
+  embed,
+}: {
+  embed: BlueskyEmbed;
+}): ReactElement | null {
   if (embed === null) {
     return null;
   }

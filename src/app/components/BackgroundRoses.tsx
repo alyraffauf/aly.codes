@@ -1,6 +1,7 @@
+import type { ReactElement } from "react";
 import { Rose } from "lucide-react";
 
-export function BackgroundRoses() {
+export function BackgroundRoses(): ReactElement {
   return (
     <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
       {/* Top left */}

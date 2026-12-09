@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactElement } from "react";
 import { Link } from "react-router";
 import type { NavBarLink } from "@/content/navigation";
 
@@ -6,7 +7,7 @@ type MobileNavProps = {
   links: NavBarLink[];
 };
 
-export function MobileNav({ links }: MobileNavProps) {
+export function MobileNav({ links }: MobileNavProps): ReactElement {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

@@ -95,6 +95,21 @@
     "typescript/switch-exhaustiveness-check": "error",
     "typescript/no-unnecessary-condition": "error",
     "typescript/strict-boolean-expressions": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/require-await": "error",
+    "typescript/return-await": ["error", "always"],
+    "typescript/prefer-optional-chain": "error",
+    "typescript/only-throw-error": [
+      "error",
+      { "allow": [{ "from": "lib", "name": "Response" }] }
+    ],
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/no-confusing-void-expression": [
+      "error",
+      { "ignoreArrowShorthand": true }
+    ],
+    "typescript/strict-void-return": "error",
+    "typescript/explicit-module-boundary-types": "error",
     "no-restricted-imports": [
       "error",
       {

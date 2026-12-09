@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
 import { BlueskyEmbedContext } from "@/app/components/BlueskyEmbedContext";
@@ -20,7 +21,11 @@ type PostProps = {
   loaderData: PostLoaderData;
 };
 
-export async function loader({ params }: { params: { slug?: string } }) {
+export async function loader({
+  params,
+}: {
+  params: { slug?: string };
+}): Promise<PostLoaderData> {
   const post =
     params.slug !== undefined && params.slug !== ""
       ? getPostBySlug(params.slug)
@@ -97,7 +102,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   ];
 };
 
-export default function PostRoute({ loaderData }: PostProps) {
+export default function PostRoute({ loaderData }: PostProps): ReactElement {
   const { post } = loaderData;
   const blueskyDataByRef = new Map(loaderData.blueskyPosts);
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;

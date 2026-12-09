@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { AudioLines, FolderGit, Rss } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
@@ -17,7 +18,11 @@ export const meta: MetaFunction = () => [
   { tagName: "link", rel: "canonical", href: "https://aly.codes/" },
 ];
 
-export async function loader() {
+export async function loader(): Promise<{
+  aboutContent: string;
+  pds: string | null;
+  posts: Post[];
+}> {
   const identity = await getAtprotoIdentity(ATPROTO_DID);
   return {
     aboutContent: getAboutContent(),
@@ -32,7 +37,7 @@ type HomeProps = {
   loaderData: { aboutContent: string; pds: string | null; posts: Post[] };
 };
 
-export default function Home({ loaderData }: HomeProps) {
+export default function Home({ loaderData }: HomeProps): ReactElement {
   return (
     <>
       <section className="mb-12">

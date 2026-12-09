@@ -1,7 +1,8 @@
+import type { ReactElement } from "react";
 import { SocialLink } from "@/app/components/SocialLink";
 import { socialLinks } from "@/content/social";
 
-export function SocialLinkList() {
+export function SocialLinkList(): ReactElement {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-5">
