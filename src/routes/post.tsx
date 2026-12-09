@@ -13,7 +13,7 @@ const postMarkdownComponents = { pre: PostMarkdownPre };
 
 type PostLoaderData = {
   post: Post;
-  blueskyPosts: Array<[string, BlueskyPostData | null]>;
+  blueskyPosts: [string, BlueskyPostData | null][];
 };
 
 type PostProps = {
@@ -26,7 +26,7 @@ export async function loader({ params }: { params: { slug?: string } }) {
 
   const blueskyRefs = extractBlueskyEmbedRefs(post.content);
   const fetchedPosts = await Promise.all(blueskyRefs.map(getBlueskyPost));
-  const blueskyPosts: Array<[string, BlueskyPostData | null]> = blueskyRefs.map(
+  const blueskyPosts: [string, BlueskyPostData | null][] = blueskyRefs.map(
     (reference, index) => [reference, fetchedPosts[index]],
   );
   return { post, blueskyPosts };
