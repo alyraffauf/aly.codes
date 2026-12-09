@@ -20,16 +20,24 @@ export function backlinkAtUri(record: BacklinkRecord): string {
   return `at://${record.did}/${record.collection}/${record.rkey}`;
 }
 
+function isColonSeparated(value: string): value is `${string}:${string}` {
+  return value.includes(":");
+}
+
 export async function fetchBacklinks(
   subject: string,
   source: string = DOCUMENT_BACKLINK_SOURCE,
   limit?: number,
 ): Promise<BacklinkRecord[]> {
+  if (!isColonSeparated(subject) || !isColonSeparated(source)) {
+    return [];
+  }
+
   const allRecords: BacklinkRecord[] = [];
   let cursor: string | null = null;
 
   do {
-    const remaining = limit ? limit - allRecords.length : PAGE_SIZE;
+    const remaining = limit === undefined ? PAGE_SIZE : limit - allRecords.length;
     const pageSize = Math.min(PAGE_SIZE, remaining);
     if (pageSize <= 0) {
       break;
@@ -40,8 +48,8 @@ export async function fetchBacklinks(
       "blue.microcosm.links.getBacklinks",
       {
         params: {
-          subject: subject as `${string}:${string}`,
-          source: source as `${string}:${string}`,
+          subject,
+          source,
           limit: pageSize,
           cursor: cursor ?? undefined,
         },
@@ -54,7 +62,7 @@ export async function fetchBacklinks(
     const page: BacklinksResponse = response.data;
     allRecords.push(...(page.records ?? []));
     cursor = page.cursor ?? null;
-  } while (cursor);
+  } while (cursor !== null && cursor !== "");
 
-  return limit ? allRecords.slice(0, limit) : allRecords;
+  return limit === undefined ? allRecords : allRecords.slice(0, limit);
 }

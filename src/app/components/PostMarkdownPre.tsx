@@ -9,10 +9,10 @@ type PostMarkdownPreProps = {
 
 export function PostMarkdownPre({ children }: PostMarkdownPreProps) {
   const blueskyDataByRef = useContext(BlueskyEmbedContext);
-  const child = Array.isArray(children) ? children[0] : children;
+  const child: unknown = Array.isArray(children) ? children[0] : children;
   if (
     isValidElement<{ className?: string; children?: string }>(child) &&
-    child.props.className?.includes("language-bsky")
+    child.props.className?.includes("language-bsky") === true
   ) {
     const reference = String(child.props.children).trim();
     return <BlueskyEmbedCard data={blueskyDataByRef.get(reference) ?? null} />;

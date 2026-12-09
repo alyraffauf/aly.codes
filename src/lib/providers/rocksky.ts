@@ -26,20 +26,63 @@ export type RockskyArtist = {
   name: string;
 };
 
-type ListRecordsResponse = {
-  records: {
-    uri: string;
-    cid: string;
-    value: RockskyScrobbleRecord;
-  }[];
-  cursor?: string;
-};
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function parseRockskyArtist(value: unknown): RockskyArtist | null {
+  if (!isRecord(value) || typeof value.name !== "string") {
+    return null;
+  }
+  return {
+    mbid: typeof value.mbid === "string" ? value.mbid : "",
+    name: value.name,
+  };
+}
+
+function parseRockskyScrobble(value: unknown): RockskyScrobbleRecord | null {
+  if (
+    !isRecord(value) ||
+    value.$type !== "app.rocksky.scrobble" ||
+    typeof value.title !== "string" ||
+    typeof value.artist !== "string" ||
+    typeof value.album !== "string" ||
+    typeof value.createdAt !== "string"
+  ) {
+    return null;
+  }
+
+  const rawArtists = Array.isArray(value.artists) ? value.artists : [];
+  const rawTags = Array.isArray(value.tags) ? value.tags : [];
+
+  return {
+    $type: "app.rocksky.scrobble",
+    album: value.album,
+    albumArtUrl: typeof value.albumArtUrl === "string" ? value.albumArtUrl : "",
+    albumArtist: typeof value.albumArtist === "string" ? value.albumArtist : "",
+    artist: value.artist,
+    artists: rawArtists
+      .map(parseRockskyArtist)
+      .filter((artist): artist is RockskyArtist => artist !== null),
+    createdAt: value.createdAt,
+    discNumber: typeof value.discNumber === "number" ? value.discNumber : 0,
+    duration: typeof value.duration === "number" ? value.duration : 0,
+    isrc: typeof value.isrc === "string" ? value.isrc : "",
+    mbid: typeof value.mbid === "string" ? value.mbid : "",
+    releaseDate: typeof value.releaseDate === "string" ? value.releaseDate : "",
+    spotifyLink: typeof value.spotifyLink === "string" ? value.spotifyLink : "",
+    tags: rawTags.filter((tag): tag is string => typeof tag === "string"),
+    title: value.title,
+    trackNumber: typeof value.trackNumber === "number" ? value.trackNumber : 0,
+    year: typeof value.year === "number" ? value.year : 0,
+  };
+}
 
 export async function getRecentRocksky(
   pds: string | null,
   limit = 4,
 ): Promise<RockskyScrobbleRecord[]> {
-  if (!pds) {
+  if (pds === null || pds === "") {
     return [];
   }
 
@@ -60,9 +103,9 @@ export async function getRecentRocksky(
       return [];
     }
 
-    const data = response.data as ListRecordsResponse;
-
-    return data.records.map(({ value }) => value);
+    return response.data.records
+      .map(({ value }) => parseRockskyScrobble(value))
+      .filter((record): record is RockskyScrobbleRecord => record !== null);
   } catch {
     return [];
   }

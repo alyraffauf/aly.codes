@@ -19,9 +19,9 @@ export function BlueskyVideoPlayer({
 }) {
   const [playing, setPlaying] = useState(false);
 
-  function attachVideo(video: HTMLVideoElement | null) {
+  function attachVideo(video: HTMLVideoElement | null): (() => void) | undefined {
     if (!video) {
-      return;
+      return undefined;
     }
 
     if (video.canPlayType("application/vnd.apple.mpegurl")) {

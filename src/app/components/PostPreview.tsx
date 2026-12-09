@@ -24,11 +24,14 @@ export function PostPreview({
         to={`/blog/${slug}`}
         className="block p-4 border-2 border-rose-200 rounded-lg hover:bg-rose-300 transition-colors hover:scale-105 hover:animate-jiggle"
       >
-        {cover && !hideCover && (
-          <div className="relative h-80 mb-3">
-            <img src={`/${cover}`} alt={title} className="object-cover rounded" />
-          </div>
-        )}
+        {cover !== undefined &&
+          cover !== null &&
+          cover !== "" &&
+          hideCover !== true && (
+            <div className="relative h-80 mb-3">
+              <img src={`/${cover}`} alt={title} className="object-cover rounded" />
+            </div>
+          )}
 
         <h3 className="text-lg font-semibold">{title}</h3>
 

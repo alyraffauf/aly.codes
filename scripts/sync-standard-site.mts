@@ -1,13 +1,12 @@
 import { config } from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
-import toml from "toml";
 import sharp from "sharp";
 import { Client, ok } from "@atcute/client";
 import { PasswordSession } from "@atcute/password-session";
 import type {} from "@atcute/atproto";
 import type {} from "@atcute/standard-site";
+import { parsePostFrontmatter } from "../src/lib/content/posts";
 
 const SITE_URL = "https://aly.codes";
 const SITE_NAME = "Aly Raffauf";
@@ -87,7 +86,7 @@ async function loadImageBlob(
 
 function extractRkey(atUri: string): string {
   const rkey = atUri.split("/").at(-1);
-  if (!rkey) {
+  if (rkey === undefined || rkey === "") {
     throw new Error(`Invalid AT URI: ${atUri}`);
   }
   return rkey;
@@ -137,7 +136,12 @@ async function main() {
   const password = process.env.ATPROTO_APP_PASSWORD;
   const service = process.env.ATPROTO_SERVICE ?? "https://aly.social";
 
-  if (!handle || !password) {
+  if (
+    handle === undefined ||
+    handle === "" ||
+    password === undefined ||
+    password === ""
+  ) {
     throw new Error(
       "ATPROTO_HANDLE and ATPROTO_APP_PASSWORD must be set (see .env.local)",
     );
@@ -211,7 +215,7 @@ async function main() {
 
   fs.writeFileSync(
     STANDARD_SITE_CONFIG,
-    `// Populated by \`bun run sync:standard-site\`. Do not edit by hand.\nexport const PUBLICATION_URI = "${publicationUri}";\n`,
+    `// Populated by \`bun run sync:standard-site\`. Do not edit by hand.\nexport const PUBLICATION_URI: string = "${publicationUri}";\n`,
   );
 
   const filenames = fs.readdirSync(POSTS_DIR).filter((name) => name.endsWith(".md"));
@@ -219,21 +223,17 @@ async function main() {
   async function syncPost(filename: string) {
     const fullPath = path.join(POSTS_DIR, filename);
     const raw = fs.readFileSync(fullPath, "utf8");
-    const { data, content } = matter(raw, {
-      delimiters: ["+++", "+++"],
-      language: "toml",
-      engines: { toml: toml.parse.bind(toml) },
-    });
+    const { frontmatter, content } = parsePostFrontmatter(raw);
 
-    if (data.draft === true) {
+    if (frontmatter.draft) {
       return;
     }
 
     const slug = filename.replace(/\.md$/, "");
 
     let coverImage;
-    if (data.cover) {
-      const { data: blobData, mimeType } = await loadImageBlob(data.cover);
+    if (frontmatter.cover !== undefined) {
+      const { data: blobData, mimeType } = await loadImageBlob(frontmatter.cover);
       const { blob } = await ok(
         rpc.post("com.atproto.repo.uploadBlob", {
           input: createUploadBlob(blobData, mimeType),
@@ -245,26 +245,17 @@ async function main() {
     const record = {
       $type: DOCUMENT_COLLECTION,
       site: publicationUri,
-      title: data.title,
+      title: frontmatter.title,
       path: `/blog/${slug}/`,
-      description: data.description ?? undefined,
-      publishedAt: new Date(data.date).toISOString(),
-      tags: data.tags ?? undefined,
+      description: frontmatter.description === "" ? undefined : frontmatter.description,
+      publishedAt: new Date(frontmatter.date).toISOString(),
+      tags: frontmatter.tags.length > 0 ? frontmatter.tags : undefined,
       textContent: stripMarkdown(content),
       coverImage,
     };
 
     let documentUri: string;
-    if (data.atUri) {
-      const rkey = extractRkey(data.atUri);
-      await ok(
-        rpc.post("com.atproto.repo.putRecord", {
-          input: { repo: did, collection: DOCUMENT_COLLECTION, rkey, record },
-        }),
-      );
-      documentUri = data.atUri;
-      console.log(`Updated document record for ${slug}: ${documentUri}`);
-    } else {
+    if (frontmatter.atUri === undefined) {
       const created = await ok(
         rpc.post("com.atproto.repo.createRecord", {
           input: { repo: did, collection: DOCUMENT_COLLECTION, record },
@@ -273,6 +264,15 @@ async function main() {
       documentUri = created.uri;
       fs.writeFileSync(fullPath, setFrontmatterField(raw, "atUri", documentUri));
       console.log(`Created document record for ${slug}: ${documentUri}`);
+    } else {
+      const rkey = extractRkey(frontmatter.atUri);
+      await ok(
+        rpc.post("com.atproto.repo.putRecord", {
+          input: { repo: did, collection: DOCUMENT_COLLECTION, rkey, record },
+        }),
+      );
+      documentUri = frontmatter.atUri;
+      console.log(`Updated document record for ${slug}: ${documentUri}`);
     }
   }
 

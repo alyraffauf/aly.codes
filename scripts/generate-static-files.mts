@@ -30,7 +30,7 @@ function generateRss(): string {
       <link>${SITE_URL}/blog/${post.slug}/</link>
       <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}/</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <description>${escapeXml(post.description ?? "")}</description>
+      <description>${escapeXml(post.description)}</description>
     </item>`,
     )
     .join("\n");
@@ -64,7 +64,7 @@ function generateSitemap(): string {
     .map(
       ({ pathname, lastModified }) => `  <url>
     <loc>${SITE_URL}${pathname}</loc>${
-      lastModified
+      lastModified !== undefined && lastModified !== ""
         ? `
     <lastmod>${lastModified}</lastmod>`
         : ""
