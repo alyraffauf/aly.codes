@@ -1,4 +1,10 @@
-import { FaGithub, FaLinkedin, FaBluesky, FaEnvelope, FaMonero } from "react-icons/fa6";
+import {
+  FaBluesky,
+  FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+  FaXTwitter,
+} from "react-icons/fa6";
 
 export type SocialLink = {
   href: string;
@@ -13,23 +19,23 @@ export const socialLinks: SocialLink[] = [
     icon: FaGithub,
   },
   {
-    href: "https://linkedin.com/in/alyraffauf",
-    label: "LinkedIn",
-    icon: FaLinkedin,
-  },
-  {
     href: "https://bsky.app/profile/aly.codes",
     label: "Bluesky",
     icon: FaBluesky,
   },
   {
+    href: "https://x.com/alyraffauf",
+    label: "X",
+    icon: FaXTwitter,
+  },
+  {
+    href: "https://linkedin.com/in/alyraffauf",
+    label: "LinkedIn",
+    icon: FaLinkedin,
+  },
+  {
     href: "mailto:aly@aly.codes",
     label: "Email",
     icon: FaEnvelope,
-  },
-  {
-    href: "monero:88VjvLZhDncTnCc2zHmB8k1tGmiYPR2Yy9UuRVJpUcyVcTrxsNfGhZFcvyGmtExpiGQKoE5UYX6uqLeWXsZgM99oAdA2Zue",
-    label: "XMR",
-    icon: FaMonero,
   },
 ];

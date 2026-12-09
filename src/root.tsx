@@ -27,8 +27,9 @@ const personSchema = JSON.stringify({
   jobTitle: "Software engineer",
   sameAs: [
     "https://github.com/alyraffauf",
-    "https://linkedin.com/in/alyraffauf",
     "https://bsky.app/profile/aly.codes",
+    "https://x.com/alyraffauf",
+    "https://linkedin.com/in/alyraffauf",
     "https://tangled.org/aly.codes",
   ],
 }).replaceAll("<", "\\u003c");
