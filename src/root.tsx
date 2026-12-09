@@ -70,6 +70,7 @@ export default function Root(): ReactElement {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           type="application/ld+json"
+          // oxlint-disable-next-line react/no-danger -- JSON-LD schema with '<' escaped via replaceAll
           dangerouslySetInnerHTML={{ __html: personSchema }}
         />
         <Meta />

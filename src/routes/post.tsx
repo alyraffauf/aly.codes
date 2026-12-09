@@ -115,6 +115,7 @@ export default function PostRoute({ loaderData }: PostProps): ReactElement {
     <article>
       <script
         type="application/ld+json"
+        // oxlint-disable-next-line react/no-danger -- JSON-LD schema with '<' escaped via replaceAll
         dangerouslySetInnerHTML={{ __html: postSchema }}
       />
       {atUri !== "" && <link rel="site.standard.document" href={atUri} />}
