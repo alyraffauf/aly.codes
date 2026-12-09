@@ -1,15 +1,13 @@
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
 import { BlueskyEmbedContext } from "@/app/components/BlueskyEmbedContext";
-import BlueskyMentions from "@/app/components/BlueskyMentions";
-import PostMarkdownPre from "@/app/components/PostMarkdownPre";
+import { BlueskyMentions } from "@/app/components/BlueskyMentions";
+import { PostMarkdownPre } from "@/app/components/PostMarkdownPre";
 import { ATPROTO_DID } from "@/config/atproto";
-import {
-  extractBlueskyEmbedRefs,
-  getBlueskyPost,
-  type BlueskyPostData,
-} from "@/lib/atproto/bluesky";
-import { getPostBySlug, type Post } from "@/lib/content/posts";
+import { extractBlueskyEmbedRefs, getBlueskyPost } from "@/lib/atproto/bluesky";
+import type { BlueskyPostData } from "@/lib/atproto/bluesky";
+import { getPostBySlug } from "@/lib/content/posts";
+import type { Post } from "@/lib/content/posts";
 
 const postMarkdownComponents = { pre: PostMarkdownPre };
 

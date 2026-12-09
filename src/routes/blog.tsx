@@ -1,6 +1,7 @@
 import type { LinksFunction, MetaFunction } from "react-router";
-import PostList from "@/app/components/PostList";
-import { getAllPosts, type Post } from "@/lib/content/posts";
+import { PostList } from "@/app/components/PostList";
+import { getAllPosts } from "@/lib/content/posts";
+import type { Post } from "@/lib/content/posts";
 
 export const meta: MetaFunction = () => [
   { title: "Blog · Aly Raffauf" },

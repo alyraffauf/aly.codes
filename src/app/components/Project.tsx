@@ -22,13 +22,7 @@ function getLanguageColor(language: string): string {
   return colors[language] || "bg-zinc-500";
 }
 
-export default function Project({
-  title,
-  description,
-  language,
-  link,
-  stars,
-}: ProjectProps) {
+export function Project({ title, description, language, link, stars }: ProjectProps) {
   return (
     <>
       <a

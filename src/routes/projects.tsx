@@ -1,7 +1,7 @@
 import type { LinksFunction, MetaFunction } from "react-router";
 import ReactMarkdown from "react-markdown";
-import MarkdownParagraph from "@/app/components/MarkdownParagraph";
-import ProjectList from "@/app/components/ProjectList";
+import { MarkdownParagraph } from "@/app/components/MarkdownParagraph";
+import { ProjectList } from "@/app/components/ProjectList";
 import { getProjectsContent } from "@/lib/content/projects";
 
 export const meta: MetaFunction = () => [

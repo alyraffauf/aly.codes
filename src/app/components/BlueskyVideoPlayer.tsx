@@ -1,7 +1,8 @@
 import { useState } from "react";
+import type Hls from "hls.js";
 import { Play } from "lucide-react";
 
-export default function BlueskyVideoPlayer({
+export function BlueskyVideoPlayer({
   playlist,
   thumbnail,
 }: {
@@ -23,7 +24,7 @@ export default function BlueskyVideoPlayer({
       };
     }
 
-    let hls: import("hls.js").default | undefined;
+    let hls: Hls | undefined;
     let cancelled = false;
 
     import("hls.js").then(({ default: Hls }) => {

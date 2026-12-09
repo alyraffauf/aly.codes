@@ -6,7 +6,7 @@ type MobileNavProps = {
   links: NavBarLink[];
 };
 
-export default function MobileNav({ links }: MobileNavProps) {
+export function MobileNav({ links }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

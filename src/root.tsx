@@ -8,9 +8,9 @@ import {
   useLocation,
 } from "react-router";
 import type { LinksFunction, MetaFunction } from "react-router";
-import BackgroundRoses from "@/app/components/BackgroundRoses";
-import MobileNav from "@/app/components/MobileNav";
-import NavBarLink from "@/app/components/NavBarLink";
+import { BackgroundRoses } from "@/app/components/BackgroundRoses";
+import { MobileNav } from "@/app/components/MobileNav";
+import { NavBarLink } from "@/app/components/NavBarLink";
 import { ATPROTO_DID } from "@/config/atproto";
 import { PUBLICATION_URI } from "@/config/standard-site";
 import { navBarLinks } from "@/content/navigation";

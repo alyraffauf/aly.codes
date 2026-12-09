@@ -1,7 +1,8 @@
 import { Heart, MessageCircle, Repeat2 } from "lucide-react";
 import { FaBluesky } from "react-icons/fa6";
-import { blueskyPostUrl, type BlueskyPostData } from "@/lib/atproto/bluesky";
-import BlueskyVideoPlayer from "./BlueskyVideoPlayer";
+import { blueskyPostUrl } from "@/lib/atproto/bluesky";
+import type { BlueskyPostData } from "@/lib/atproto/bluesky";
+import { BlueskyVideoPlayer } from "./BlueskyVideoPlayer";
 
 function formatDate(iso: string): string {
   if (!iso) return "----";
@@ -14,7 +15,7 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
+export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
   if (!data) return null;
 
   const url = blueskyPostUrl(data);

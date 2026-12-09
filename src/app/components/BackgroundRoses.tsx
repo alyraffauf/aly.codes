@@ -1,6 +1,6 @@
 import { Rose } from "lucide-react";
 
-export default function BackgroundRoses() {
+export function BackgroundRoses() {
   return (
     <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
       {/* Top left */}
