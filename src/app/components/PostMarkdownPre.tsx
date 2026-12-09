@@ -1,0 +1,20 @@
+import { isValidElement, useContext, type ReactNode } from "react";
+import BlueskyEmbedCard from "@/app/components/BlueskyEmbedCard";
+import { BlueskyEmbedContext } from "@/app/components/BlueskyEmbedContext";
+
+type PostMarkdownPreProps = {
+  children?: ReactNode;
+};
+
+export default function PostMarkdownPre({ children }: PostMarkdownPreProps) {
+  const blueskyDataByRef = useContext(BlueskyEmbedContext);
+  const child = Array.isArray(children) ? children[0] : children;
+  if (
+    isValidElement<{ className?: string; children?: string }>(child) &&
+    child.props.className?.includes("language-bsky")
+  ) {
+    const reference = String(child.props.children).trim();
+    return <BlueskyEmbedCard data={blueskyDataByRef.get(reference) ?? null} />;
+  }
+  return <pre>{children}</pre>;
+}

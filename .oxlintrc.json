@@ -2,10 +2,13 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
   },
   "rules": {
     "jsx-a11y/media-has-caption": "warn",
+    "react/react-in-jsx-scope": "off",
     "no-restricted-imports": [
       "error",
       {
@@ -31,6 +34,12 @@
       "files": ["src/app/components/BlueskyVideoPlayer.tsx"],
       "rules": {
         "jsx-a11y/media-has-caption": "off"
+      }
+    },
+    {
+      "files": ["src/lib/atproto/client.ts", "scripts/sync-standard-site.mts"],
+      "rules": {
+        "unicorn/require-module-specifiers": "off"
       }
     }
   ],

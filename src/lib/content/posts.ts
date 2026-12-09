@@ -50,7 +50,7 @@ export function getAllPosts(limit?: number): Post[] {
         },
       ];
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .toSorted((a, b) => (a.date < b.date ? 1 : -1));
 
   return limit ? posts.slice(0, limit) : posts;
 }

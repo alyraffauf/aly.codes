@@ -94,19 +94,26 @@ export async function getBlueskyPostsByUris(
 
   const found = new Map<string, BlueskyPostData>();
 
+  const batches: string[][] = [];
   for (let index = 0; index < atUris.length; index += POST_BATCH_SIZE) {
-    const batch = atUris.slice(index, index + POST_BATCH_SIZE);
-    let posts: BlueskyPostView[] = [];
-    try {
-      const response = await createAtprotoClient(BLUESKY_PUBLIC_API).get(
-        "app.bsky.feed.getPosts",
-        { params: { uris: batch as ResourceUri[] } },
-      );
-      if (response.ok) posts = response.data.posts as BlueskyPostView[];
-    } catch {
-      posts = [];
-    }
+    batches.push(atUris.slice(index, index + POST_BATCH_SIZE));
+  }
 
+  const batchResults = await Promise.all(
+    batches.map(async (batch): Promise<BlueskyPostView[]> => {
+      try {
+        const response = await createAtprotoClient(BLUESKY_PUBLIC_API).get(
+          "app.bsky.feed.getPosts",
+          { params: { uris: batch as ResourceUri[] } },
+        );
+        return response.ok ? (response.data.posts as BlueskyPostView[]) : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+
+  for (const posts of batchResults) {
     for (const post of posts) {
       const parsed = parseBlueskyPostView(post);
       if (parsed) found.set(parsed.uri, parsed);

@@ -1,5 +1,6 @@
 import type { LinksFunction, MetaFunction } from "react-router";
 import ReactMarkdown from "react-markdown";
+import MarkdownParagraph from "@/app/components/MarkdownParagraph";
 import ProjectList from "@/app/components/ProjectList";
 import { getProjectsContent } from "@/lib/content/projects";
 
@@ -18,6 +19,8 @@ export async function loader() {
   };
 }
 
+const markdownComponents = { p: MarkdownParagraph };
+
 type ProjectsProps = {
   loaderData: { projectsContent: string };
 };
@@ -27,13 +30,7 @@ export default function Projects({ loaderData }: ProjectsProps) {
     <>
       <h1 className="mb-4 text-2xl font-semibold">Projects</h1>
       <div className="prose mb-4 max-w-none prose-a:text-rose-700 prose-a:hover:underline">
-        <ReactMarkdown
-          components={{
-            p({ children }) {
-              return <p className="leading-relaxed">{children}</p>;
-            },
-          }}
-        >
+        <ReactMarkdown components={markdownComponents}>
           {loaderData.projectsContent}
         </ReactMarkdown>
       </div>

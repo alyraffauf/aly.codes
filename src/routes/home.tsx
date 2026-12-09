@@ -1,6 +1,7 @@
 import { AudioLines, FolderGit, Rss } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
+import MarkdownParagraph from "@/app/components/MarkdownParagraph";
 import PostList from "@/app/components/PostList";
 import ProjectList from "@/app/components/ProjectList";
 import ScrobbleList from "@/app/components/ScrobbleList";
@@ -24,6 +25,8 @@ export async function loader() {
   };
 }
 
+const markdownComponents = { p: MarkdownParagraph };
+
 type HomeProps = {
   loaderData: { aboutContent: string; pds: string | null; posts: Post[] };
 };
@@ -42,13 +45,7 @@ export default function Home({ loaderData }: HomeProps) {
           />
           <div className="flex flex-col gap-4">
             <div className="prose max-w-none prose-a:text-rose-700 prose-a:hover:underline">
-              <ReactMarkdown
-                components={{
-                  p({ children }) {
-                    return <p className="leading-relaxed">{children}</p>;
-                  },
-                }}
-              >
+              <ReactMarkdown components={markdownComponents}>
                 {loaderData.aboutContent}
               </ReactMarkdown>
             </div>
