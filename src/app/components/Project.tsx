@@ -32,27 +32,25 @@ export function Project({
   stars,
 }: ProjectProps): ReactElement {
   return (
-    <>
-      <a
-        href={link}
-        target="_blank"
-        className="block p-4 border-2 border-rose-200 rounded-lg hover:bg-rose-300 transition-colors hover:scale-105 hover:animate-jiggle"
-      >
-        <div className="flex justify-between items-center">
-          <h3 className="text-xl font-semibold">{title}</h3>
+    <a
+      href={link}
+      target="_blank"
+      className="block p-4 border-2 border-rose-200 rounded-lg hover:bg-rose-300 transition-colors hover:scale-105 hover:animate-jiggle"
+    >
+      <div className="flex justify-between items-center">
+        <h3 className="text-xl font-semibold">{title}</h3>
 
-          <div className="flex gap-4 text-sm shrink-0">
-            <span className={`${getLanguageColor(language)} px-2 py-0.5 rounded-full`}>
-              {language}
-            </span>
-            <span className="border border-zinc-300 px-2 py-0.5 rounded-full">
-              ⭐ {stars}
-            </span>
-          </div>
+        <div className="flex gap-4 text-sm shrink-0">
+          <span className={`${getLanguageColor(language)} px-2 py-0.5 rounded-full`}>
+            {language}
+          </span>
+          <span className="border border-zinc-300 px-2 py-0.5 rounded-full">
+            ⭐ {stars}
+          </span>
         </div>
+      </div>
 
-        <p className="text-sm text-zinc-600 mt-1">{description}</p>
-      </a>
-    </>
+      <p className="text-sm text-zinc-600 mt-1">{description}</p>
+    </a>
   );
 }
