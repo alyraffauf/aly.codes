@@ -78,6 +78,16 @@
     "unicorn/prefer-includes": "error",
     "unicorn/prefer-number-properties": "error",
     "prefer-template": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/strict-boolean-expressions": "error",
     "no-restricted-imports": [
       "error",
       {

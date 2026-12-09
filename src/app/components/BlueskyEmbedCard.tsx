@@ -35,7 +35,7 @@ export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
         className="flex flex-col gap-3 no-underline"
       >
         <div className="flex items-center gap-3">
-          {data.author.avatar && (
+          {data.author.avatar !== undefined && data.author.avatar !== "" && (
             <img
               src={data.author.avatar}
               alt={data.author.displayName ?? data.author.handle}

@@ -42,7 +42,8 @@ function getRockskyStore(pds: string | null, limit: number): RockskyStore {
     return existing;
   }
 
-  let snapshot: RockskySnapshot = pds ? INITIAL_SNAPSHOT : EMPTY_SNAPSHOT;
+  const hasPds = pds !== null && pds !== "";
+  let snapshot: RockskySnapshot = hasPds ? INITIAL_SNAPSHOT : EMPTY_SNAPSHOT;
   const listeners = new Set<() => void>();
   let timerId: number | null = null;
   let generation = 0;
@@ -63,7 +64,7 @@ function getRockskyStore(pds: string | null, limit: number): RockskyStore {
     subscribe(listener) {
       listeners.add(listener);
 
-      if (pds && listeners.size === 1) {
+      if (hasPds && listeners.size === 1) {
         const currentGeneration = generation;
         void refresh(currentGeneration);
         timerId = window.setInterval(() => {

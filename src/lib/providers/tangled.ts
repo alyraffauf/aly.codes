@@ -5,6 +5,10 @@ export type TangledRepoRecord = {
   website?: string;
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
 export async function getTangledStars(repoDid: string): Promise<number> {
   try {
     const url = new URL("/xrpc/org.tangled.feed.countStars", TANGLED_API);
@@ -13,8 +17,15 @@ export async function getTangledStars(repoDid: string): Promise<number> {
     if (!response.ok) {
       return 0;
     }
-    const data = await response.json();
-    return Number.isSafeInteger(data.count) && data.count >= 0 ? data.count : 0;
+    const data: unknown = await response.json();
+    if (!isRecord(data)) {
+      return 0;
+    }
+    return typeof data.count === "number" &&
+      Number.isSafeInteger(data.count) &&
+      data.count >= 0
+      ? data.count
+      : 0;
   } catch {
     return 0;
   }
@@ -31,10 +42,12 @@ export async function getTangledRepo(
     if (!response.ok) {
       return null;
     }
-    const data = await response.json();
+    const data: unknown = await response.json();
     if (
+      !isRecord(data) ||
       data.uri !== `at://${repoDid}/org.tangled.repo.manifest/self` ||
-      data.value?.$type !== "org.tangled.repo.manifest"
+      !isRecord(data.value) ||
+      data.value.$type !== "org.tangled.repo.manifest"
     ) {
       return null;
     }

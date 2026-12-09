@@ -7,7 +7,7 @@ type PostListProps = {
 };
 
 export function PostList({ posts, limit }: PostListProps) {
-  const visiblePosts = limit ? posts.slice(0, limit) : posts;
+  const visiblePosts = limit !== undefined && limit > 0 ? posts.slice(0, limit) : posts;
 
   return (
     <>

@@ -28,14 +28,44 @@ function getServerSnapshot(): ProjectsSnapshot {
   return INITIAL_SNAPSHOT;
 }
 
+function nonEmpty(value: string | null | undefined): string | undefined {
+  return value !== null && value !== undefined && value !== "" ? value : undefined;
+}
+
+function isProjectProps(value: unknown): value is ProjectProps {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  return (
+    "title" in value &&
+    typeof value.title === "string" &&
+    "description" in value &&
+    typeof value.description === "string" &&
+    "language" in value &&
+    typeof value.language === "string" &&
+    "link" in value &&
+    typeof value.link === "string" &&
+    "stars" in value &&
+    typeof value.stars === "number"
+  );
+}
+
 function readCachedProjects(): { data: ProjectProps[]; timestamp: number } | null {
   try {
     const cached = localStorage.getItem(CACHE_KEY);
     const cacheTime = localStorage.getItem(CACHE_TIME_KEY);
     const timestamp = Number(cacheTime);
 
-    if (cached && cacheTime && Date.now() - timestamp < CACHE_TTL_MS) {
-      return { data: JSON.parse(cached) as ProjectProps[], timestamp };
+    if (
+      cached !== null &&
+      cacheTime !== null &&
+      cacheTime !== "" &&
+      Date.now() - timestamp < CACHE_TTL_MS
+    ) {
+      const parsed: unknown = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.every(isProjectProps)) {
+        return { data: parsed, timestamp };
+      }
     }
   } catch {
     // Corrupted or unavailable cache; fall through to refetch.
@@ -65,11 +95,11 @@ async function fetchAllProjects(): Promise<ProjectProps[]> {
 
         return {
           title: project.title,
-          description: repoData?.description || "No description",
-          language: repoData?.language || "Unknown",
+          description: nonEmpty(repoData?.description) ?? "No description",
+          language: nonEmpty(repoData?.language) ?? "Unknown",
           link:
-            repoData?.homepage ||
-            repoData?.html_url ||
+            nonEmpty(repoData?.homepage) ??
+            nonEmpty(repoData?.html_url) ??
             `https://github.com/${project.repo}`,
           stars: repoData?.stargazers_count ?? 0,
         };
@@ -82,9 +112,9 @@ async function fetchAllProjects(): Promise<ProjectProps[]> {
 
       return {
         title: project.title,
-        description: repo?.description || "No description",
+        description: nonEmpty(repo?.description) ?? "No description",
         language: project.language,
-        link: repo?.website || `https://tangled.org/${project.repo}`,
+        link: nonEmpty(repo?.website) ?? `https://tangled.org/${project.repo}`,
         stars,
       };
     }),

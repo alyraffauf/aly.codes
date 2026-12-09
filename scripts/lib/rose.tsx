@@ -34,7 +34,7 @@ export function Rose({ size: roseSize, color, rotate, flip, top, left }: RosePro
         height: roseSize,
         top,
         left,
-        transform: `rotate(${rotate}deg)${flip ? " scaleX(-1)" : ""}`,
+        transform: `rotate(${rotate}deg)${flip === true ? " scaleX(-1)" : ""}`,
       }}
     >
       {ROSE_PATHS.map((d) => (

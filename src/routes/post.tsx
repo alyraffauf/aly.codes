@@ -21,7 +21,10 @@ type PostProps = {
 };
 
 export async function loader({ params }: { params: { slug?: string } }) {
-  const post = params.slug ? getPostBySlug(params.slug) : undefined;
+  const post =
+    params.slug !== undefined && params.slug !== ""
+      ? getPostBySlug(params.slug)
+      : undefined;
   if (!post) {
     throw new Response("Not Found", { status: 404 });
   }
@@ -41,25 +44,30 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
 
   const { post } = loaderData;
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;
-  const coverUrl = post.cover ? `https://aly.codes/${post.cover}` : undefined;
+  const coverUrl =
+    post.cover !== undefined && post.cover !== ""
+      ? `https://aly.codes/${post.cover}`
+      : undefined;
 
   return [
     { title: `${post.title} · Aly Raffauf` },
     { name: "description", content: post.description },
     { name: "at:author", content: `at://${ATPROTO_DID}` },
     { name: "at:me", content: `at://${ATPROTO_DID}` },
-    ...(post.atUri ? [{ name: "at:canonical", content: post.atUri }] : []),
+    ...(post.atUri !== undefined && post.atUri !== ""
+      ? [{ name: "at:canonical", content: post.atUri }]
+      : []),
     { property: "og:type", content: "article" },
     { property: "og:site_name", content: "Aly Raffauf" },
     { property: "og:title", content: post.title },
     { property: "og:description", content: post.description },
     { property: "og:url", content: canonicalUrl },
     { property: "article:published_time", content: post.date },
-    ...(coverUrl ? [{ property: "og:image", content: coverUrl }] : []),
+    ...(coverUrl === undefined ? [] : [{ property: "og:image", content: coverUrl }]),
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: post.title },
     { name: "twitter:description", content: post.description },
-    ...(coverUrl ? [{ name: "twitter:image", content: coverUrl }] : []),
+    ...(coverUrl === undefined ? [] : [{ name: "twitter:image", content: coverUrl }]),
     { tagName: "link", rel: "canonical", href: canonicalUrl },
   ];
 };
@@ -68,7 +76,10 @@ export default function PostRoute({ loaderData }: PostProps) {
   const { post } = loaderData;
   const blueskyDataByRef = new Map(loaderData.blueskyPosts);
   const canonicalUrl = `https://aly.codes/blog/${post.slug}/`;
-  const coverUrl = post.cover ? `https://aly.codes/${post.cover}` : undefined;
+  const coverUrl =
+    post.cover !== undefined && post.cover !== ""
+      ? `https://aly.codes/${post.cover}`
+      : undefined;
   const postSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -82,7 +93,7 @@ export default function PostRoute({ loaderData }: PostProps) {
       "@type": "Person",
       name: "Aly Raffauf",
     },
-    ...(coverUrl ? { image: coverUrl } : {}),
+    ...(coverUrl === undefined ? {} : { image: coverUrl }),
   }).replaceAll("<", "\\u003c");
 
   return (
@@ -91,11 +102,13 @@ export default function PostRoute({ loaderData }: PostProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: postSchema }}
       />
-      {post.atUri && <link rel="site.standard.document" href={post.atUri} />}
+      {post.atUri !== undefined && post.atUri !== "" && (
+        <link rel="site.standard.document" href={post.atUri} />
+      )}
       <h1 className="mb-2 text-2xl font-semibold">{post.title}</h1>
       <p className="mb-8 text-sm text-zinc-600">{post.date}</p>
 
-      {post.cover && !post.hideCover && (
+      {post.cover !== undefined && post.cover !== "" && post.hideCover !== true && (
         <img
           src={`/${post.cover}`}
           alt={post.title}
@@ -113,7 +126,9 @@ export default function PostRoute({ loaderData }: PostProps) {
         </BlueskyEmbedContext>
       </div>
 
-      {post.atUri && <BlueskyMentions subject={post.atUri} />}
+      {post.atUri !== undefined && post.atUri !== "" && (
+        <BlueskyMentions subject={post.atUri} />
+      )}
     </article>
   );
 }

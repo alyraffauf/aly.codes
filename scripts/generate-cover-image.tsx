@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
-import toml from "toml";
 import { ImageResponse } from "@vercel/og";
+import { parsePostFrontmatter } from "../src/lib/content/posts";
 import { RoseBackground, SIZE, loadQuicksandBold } from "./lib/rose-background";
 
 function fontSizeForTitle(title: string): number {
@@ -64,14 +63,10 @@ async function main() {
 
   const fullPath = path.resolve(inputArg);
   const raw = fs.readFileSync(fullPath, "utf8");
-  const { data } = matter(raw, {
-    delimiters: ["+++", "+++"],
-    language: "toml",
-    engines: { toml: toml.parse.bind(toml) },
-  });
+  const { frontmatter } = parsePostFrontmatter(raw);
 
-  const title: string = data.title;
-  if (!title) {
+  const { title, description, date } = frontmatter;
+  if (title === "") {
     throw new Error(`${fullPath} is missing a title`);
   }
 
@@ -116,7 +111,7 @@ async function main() {
           {title}
         </div>
 
-        {data.description && (
+        {description !== "" && (
           <div
             style={{
               display: "flex",
@@ -129,7 +124,7 @@ async function main() {
               marginTop: 20,
             }}
           >
-            {data.description}
+            {description}
           </div>
         )}
 
@@ -151,7 +146,7 @@ async function main() {
           >
             Aly Raffauf
           </div>
-          {data.date && (
+          {date !== "" && (
             <div
               style={{
                 display: "flex",
@@ -162,7 +157,7 @@ async function main() {
                 marginLeft: 10,
               }}
             >
-              · {formatDate(data.date)}
+              · {formatDate(date)}
             </div>
           )}
         </div>

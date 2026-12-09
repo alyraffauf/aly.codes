@@ -13,7 +13,7 @@ export async function loadQuicksandBold(): Promise<ArrayBuffer> {
   const css = await cssResponse.text();
 
   const fontUrl = css.match(/src: url\(([^)]+)\) format\('truetype'\)/)?.[1];
-  if (!fontUrl) {
+  if (fontUrl === undefined || fontUrl === "") {
     throw new Error("Could not resolve Quicksand font URL");
   }
 
