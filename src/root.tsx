@@ -30,7 +30,7 @@ const personSchema = JSON.stringify({
     "https://bsky.app/profile/aly.codes",
     "https://tangled.org/aly.codes",
   ],
-}).replace(/</g, "\\u003c");
+}).replaceAll("<", "\\u003c");
 
 export const meta: MetaFunction = () => [
   { title: "Aly Raffauf" },

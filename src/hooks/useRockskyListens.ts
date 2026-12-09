@@ -38,7 +38,9 @@ function getServerSnapshot(): RockskySnapshot {
 function getRockskyStore(pds: string | null, limit: number): RockskyStore {
   const key = `${pds ?? ""}\0${limit}`;
   const existing = stores.get(key);
-  if (existing) return existing;
+  if (existing) {
+    return existing;
+  }
 
   let snapshot: RockskySnapshot = pds ? INITIAL_SNAPSHOT : EMPTY_SNAPSHOT;
   const listeners = new Set<() => void>();
@@ -47,7 +49,9 @@ function getRockskyStore(pds: string | null, limit: number): RockskyStore {
 
   async function refresh(currentGeneration: number) {
     const recentScrobbles = await getRecentRocksky(pds, limit);
-    if (generation !== currentGeneration) return;
+    if (generation !== currentGeneration) {
+      return;
+    }
 
     snapshot = { scrobbles: recentScrobbles, isLoading: false };
     for (const listener of listeners) {

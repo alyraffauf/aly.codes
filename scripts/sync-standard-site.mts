@@ -21,12 +21,14 @@ const PUBLICATION_COLLECTION = "site.standard.publication";
 const DOCUMENT_COLLECTION = "site.standard.document";
 const MAX_BLOB_BYTES = 1_000_000;
 
-const rgb = (r: number, g: number, b: number) => ({
-  $type: "site.standard.theme.color#rgb",
-  r,
-  g,
-  b,
-});
+function rgb(r: number, g: number, b: number) {
+  return {
+    $type: "site.standard.theme.color#rgb",
+    r,
+    g,
+    b,
+  };
+}
 
 // Matches the site's Tailwind palette: bg-pink-100, text-zinc-900,
 // rose-700 link/accent color.
@@ -69,11 +71,15 @@ async function loadImageBlob(
   let resized: Uint8Array = buffer;
   while (resized.length > MAX_BLOB_BYTES && quality >= 20) {
     let pipeline = sharp(buffer).webp({ quality });
-    if (width) pipeline = pipeline.resize({ width, withoutEnlargement: true });
+    if (width) {
+      pipeline = pipeline.resize({ width, withoutEnlargement: true });
+    }
     // oxlint-disable-next-line no-await-in-loop -- re-encoding shrinks iteratively until under MAX_BLOB_BYTES
     resized = await pipeline.toBuffer();
     quality -= 15;
-    if (width) width = Math.round(width * 0.85);
+    if (width) {
+      width = Math.round(width * 0.85);
+    }
   }
 
   return { data: resized, mimeType: "image/webp" };
@@ -95,26 +101,28 @@ function createUploadBlob(data: Uint8Array, mimeType: string): Blob {
 
 function stripMarkdown(markdown: string): string {
   return markdown
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/^>\s?/gm, "")
-    .replace(/(\*\*|__)(.*?)\1/g, "$2")
-    .replace(/(\*|_)(.*?)\1/g, "$2")
-    .replace(/^[-*+]\s+/gm, "")
-    .replace(/^\d+\.\s+/gm, "")
+    .replaceAll(/```[\s\S]*?```/g, "")
+    .replaceAll(/`([^`]+)`/g, "$1")
+    .replaceAll(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replaceAll(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replaceAll(/^#{1,6}\s+/gm, "")
+    .replaceAll(/^>\s?/gm, "")
+    .replaceAll(/(\*\*|__)(.*?)\1/g, "$2")
+    .replaceAll(/(\*|_)(.*?)\1/g, "$2")
+    .replaceAll(/^[-*+]\s+/gm, "")
+    .replaceAll(/^\d+\.\s+/gm, "")
     .trim();
 }
 
 function setFrontmatterField(raw: string, field: string, value: string): string {
-  const escaped = value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  const escaped = value.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
   const line = `${field} = "${escaped}"`;
   const fieldRegex = new RegExp(`^${field}\\s*=.*$`, "m");
 
   const match = raw.match(/^\+\+\+\n([\s\S]*?)\n\+\+\+/);
-  if (!match) throw new Error("Could not find frontmatter block");
+  if (!match) {
+    throw new Error("Could not find frontmatter block");
+  }
   const block = match[1];
 
   const newBlock = fieldRegex.test(block)
@@ -217,7 +225,9 @@ async function main() {
       engines: { toml: toml.parse.bind(toml) },
     });
 
-    if (data.draft === true) return;
+    if (data.draft === true) {
+      return;
+    }
 
     const slug = filename.replace(/\.md$/, "");
 
@@ -272,7 +282,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+try {
+  await main();
+} catch (err) {
   console.error(err);
   process.exit(1);
-});
+}

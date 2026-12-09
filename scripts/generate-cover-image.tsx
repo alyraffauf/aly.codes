@@ -6,9 +6,15 @@ import { ImageResponse } from "@vercel/og";
 import { RoseBackground, SIZE, loadQuicksandBold } from "./lib/rose-background";
 
 function fontSizeForTitle(title: string): number {
-  if (title.length <= 20) return 64;
-  if (title.length <= 40) return 52;
-  if (title.length <= 60) return 42;
+  if (title.length <= 20) {
+    return 64;
+  }
+  if (title.length <= 40) {
+    return 52;
+  }
+  if (title.length <= 60) {
+    return 42;
+  }
   return 34;
 }
 
@@ -37,7 +43,9 @@ function setFrontmatterField(raw: string, field: string, rawValue: string): stri
   const fieldRegex = new RegExp(`^${field}\\s*=.*$`, "m");
 
   const match = raw.match(/^\+\+\+\n([\s\S]*?)\n\+\+\+/);
-  if (!match) throw new Error("Could not find frontmatter block");
+  if (!match) {
+    throw new Error("Could not find frontmatter block");
+  }
   const block = match[1];
 
   const newBlock = fieldRegex.test(block)
@@ -63,7 +71,9 @@ async function main() {
   });
 
   const title: string = data.title;
-  if (!title) throw new Error(`${fullPath} is missing a title`);
+  if (!title) {
+    throw new Error(`${fullPath} is missing a title`);
+  }
 
   const slug = path.basename(fullPath).replace(/\.md$/, "");
   const quicksandBold = await loadQuicksandBold();
@@ -184,7 +194,9 @@ async function main() {
   console.log(`Set cover = "${coverRelPath}" and hideCover = true in ${fullPath}`);
 }
 
-main().catch((err) => {
+try {
+  await main();
+} catch (err) {
   console.error(err);
   process.exit(1);
-});
+}

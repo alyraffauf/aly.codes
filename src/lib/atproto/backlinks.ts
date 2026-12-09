@@ -31,7 +31,9 @@ export async function fetchBacklinks(
   do {
     const remaining = limit ? limit - allRecords.length : PAGE_SIZE;
     const pageSize = Math.min(PAGE_SIZE, remaining);
-    if (pageSize <= 0) break;
+    if (pageSize <= 0) {
+      break;
+    }
 
     // oxlint-disable-next-line no-await-in-loop -- cursor pagination requires awaiting each page sequentially
     const response = await createAtprotoClient(CONSTELLATION).get(
@@ -45,7 +47,9 @@ export async function fetchBacklinks(
         },
       },
     );
-    if (!response.ok) throw new Error(`Failed to fetch backlinks: ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch backlinks: ${response.status}`);
+    }
 
     const page: BacklinksResponse = response.data;
     allRecords.push(...(page.records ?? []));

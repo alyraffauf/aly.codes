@@ -9,7 +9,9 @@ export type RepoData = {
 export async function getRepoData(githubRepo: string): Promise<RepoData | null> {
   try {
     const response = await fetch(`https://api.github.com/repos/${githubRepo}`);
-    if (!response.ok) return null;
+    if (!response.ok) {
+      return null;
+    }
     return response.json();
   } catch {
     return null;

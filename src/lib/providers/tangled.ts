@@ -10,7 +10,9 @@ export async function getTangledStars(repoDid: string): Promise<number> {
     const url = new URL("/xrpc/org.tangled.feed.countStars", TANGLED_API);
     url.searchParams.set("subject", repoDid);
     const response = await fetch(url);
-    if (!response.ok) return 0;
+    if (!response.ok) {
+      return 0;
+    }
     const data = await response.json();
     return Number.isSafeInteger(data.count) && data.count >= 0 ? data.count : 0;
   } catch {
@@ -26,7 +28,9 @@ export async function getTangledRepo(
     const url = new URL("/xrpc/org.tangled.repo.getRepoByRepoDid", TANGLED_API);
     url.searchParams.set("repoDid", repoDid);
     const response = await fetch(url);
-    if (!response.ok) return null;
+    if (!response.ok) {
+      return null;
+    }
     const data = await response.json();
     if (
       data.uri !== `at://${repoDid}/org.tangled.repo.manifest/self` ||

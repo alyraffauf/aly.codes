@@ -16,7 +16,10 @@ const XML_ENTITIES: Record<string, string> = {
 };
 
 function escapeXml(text: string): string {
-  return text.replace(/[&<>"']/g, (character) => XML_ENTITIES[character] ?? character);
+  return text.replaceAll(
+    /[&<>"']/g,
+    (character) => XML_ENTITIES[character] ?? character,
+  );
 }
 
 function generateRss(): string {

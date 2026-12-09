@@ -5,9 +5,13 @@ import type { BlueskyPostData } from "@/lib/atproto/bluesky";
 import { BlueskyVideoPlayer } from "./BlueskyVideoPlayer";
 
 function formatDate(iso: string): string {
-  if (!iso) return "----";
+  if (!iso) {
+    return "----";
+  }
   const date = new Date(iso);
-  if (isNaN(date.getTime())) return "----";
+  if (Number.isNaN(date.getTime())) {
+    return "----";
+  }
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -16,7 +20,9 @@ function formatDate(iso: string): string {
 }
 
 export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
-  if (!data) return null;
+  if (!data) {
+    return null;
+  }
 
   const url = blueskyPostUrl(data);
 
