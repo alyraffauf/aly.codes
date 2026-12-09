@@ -24,6 +24,40 @@ function isColonSeparated(value: string): value is `${string}:${string}` {
   return value.includes(":");
 }
 
+type BacklinksPageParams = {
+  subject: `${string}:${string}`;
+  source: `${string}:${string}`;
+  pageSize: number;
+  cursor: string;
+};
+
+async function fetchBacklinksPage({
+  subject,
+  source,
+  pageSize,
+  cursor,
+}: BacklinksPageParams): Promise<{ records: BacklinkRecord[]; cursor: string }> {
+  const response = await createAtprotoClient(CONSTELLATION).get(
+    "blue.microcosm.links.getBacklinks",
+    {
+      params: {
+        subject,
+        source,
+        limit: pageSize,
+        cursor: cursor === "" ? undefined : cursor,
+      },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch backlinks: ${response.status}`);
+  }
+  const page: BacklinksResponse = response.data;
+  return {
+    records: page.records ?? [],
+    cursor: page.cursor ?? "",
+  };
+}
+
 export async function fetchBacklinks(
   subject: string,
   source: string = DOCUMENT_BACKLINK_SOURCE,
@@ -33,36 +67,21 @@ export async function fetchBacklinks(
     return [];
   }
 
+  const maxRecords = limit ?? Number.POSITIVE_INFINITY;
   const allRecords: BacklinkRecord[] = [];
-  let cursor: string | null = null;
+  let cursor = "";
 
   do {
-    const remaining = limit === undefined ? PAGE_SIZE : limit - allRecords.length;
-    const pageSize = Math.min(PAGE_SIZE, remaining);
+    const pageSize = Math.min(PAGE_SIZE, maxRecords - allRecords.length);
     if (pageSize <= 0) {
       break;
     }
 
     // oxlint-disable-next-line no-await-in-loop -- cursor pagination requires awaiting each page sequentially
-    const response = await createAtprotoClient(CONSTELLATION).get(
-      "blue.microcosm.links.getBacklinks",
-      {
-        params: {
-          subject,
-          source,
-          limit: pageSize,
-          cursor: cursor ?? undefined,
-        },
-      },
-    );
-    if (!response.ok) {
-      throw new Error(`Failed to fetch backlinks: ${response.status}`);
-    }
+    const page = await fetchBacklinksPage({ subject, source, pageSize, cursor });
+    allRecords.push(...page.records);
+    cursor = page.cursor;
+  } while (cursor !== "");
 
-    const page: BacklinksResponse = response.data;
-    allRecords.push(...(page.records ?? []));
-    cursor = page.cursor ?? null;
-  } while (cursor !== null && cursor !== "");
-
-  return limit === undefined ? allRecords : allRecords.slice(0, limit);
+  return allRecords.slice(0, maxRecords);
 }

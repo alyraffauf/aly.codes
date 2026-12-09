@@ -54,24 +54,28 @@ type BlueskyPostView = {
   };
 };
 
-function parseBlueskyPostView(post: BlueskyPostView): BlueskyPostData | null {
-  let embed: BlueskyEmbed = null;
-  if (post.embed?.$type === "app.bsky.embed.images#view") {
-    embed = {
+function parseBlueskyEmbed(embed: BlueskyPostView["embed"]): BlueskyEmbed {
+  if (embed?.$type === "app.bsky.embed.images#view") {
+    return {
       type: "images",
-      images: (post.embed.images ?? []).map((image) => ({
+      images: (embed.images ?? []).map((image) => ({
         thumb: image.thumb,
         alt: image.alt ?? "",
       })),
     };
-  } else if (post.embed?.$type === "app.bsky.embed.video#view") {
-    embed = {
+  }
+  if (embed?.$type === "app.bsky.embed.video#view") {
+    return {
       type: "video",
-      thumbnail: post.embed.thumbnail ?? "",
-      playlist: post.embed.playlist ?? "",
+      thumbnail: embed.thumbnail ?? "",
+      playlist: embed.playlist ?? "",
     };
   }
+  return null;
+}
 
+function parseBlueskyPostView(post: BlueskyPostView): BlueskyPostData {
+  const record = post.record ?? {};
   return {
     uri: post.uri,
     author: {
@@ -79,12 +83,12 @@ function parseBlueskyPostView(post: BlueskyPostView): BlueskyPostData | null {
       displayName: post.author.displayName,
       avatar: post.author.avatar,
     },
-    text: post.record?.text ?? "",
-    createdAt: post.record?.createdAt ?? post.indexedAt ?? "",
+    text: record.text ?? "",
+    createdAt: record.createdAt ?? post.indexedAt ?? "",
     likeCount: post.likeCount ?? 0,
     repostCount: post.repostCount ?? 0,
     replyCount: post.replyCount ?? 0,
-    embed,
+    embed: parseBlueskyEmbed(post.embed),
   };
 }
 
@@ -123,9 +127,7 @@ export async function getBlueskyPostsByUris(
   for (const posts of batchResults) {
     for (const post of posts) {
       const parsed = parseBlueskyPostView(post);
-      if (parsed) {
-        found.set(parsed.uri, parsed);
-      }
+      found.set(parsed.uri, parsed);
     }
   }
 

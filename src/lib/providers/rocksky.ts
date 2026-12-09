@@ -30,14 +30,29 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function readString(record: Record<string, unknown>, key: string): string {
+  const value = record[key];
+  return typeof value === "string" ? value : "";
+}
+
+function readNumber(record: Record<string, unknown>, key: string): number {
+  const value = record[key];
+  return typeof value === "number" ? value : 0;
+}
+
 function parseRockskyArtist(value: unknown): RockskyArtist | null {
   if (!isRecord(value) || typeof value.name !== "string") {
     return null;
   }
   return {
-    mbid: typeof value.mbid === "string" ? value.mbid : "",
+    mbid: readString(value, "mbid"),
     name: value.name,
   };
+}
+
+function readArray(record: Record<string, unknown>, key: string): unknown[] {
+  const value = record[key];
+  return Array.isArray(value) ? value : [];
 }
 
 function parseRockskyScrobble(value: unknown): RockskyScrobbleRecord | null {
@@ -52,29 +67,28 @@ function parseRockskyScrobble(value: unknown): RockskyScrobbleRecord | null {
     return null;
   }
 
-  const rawArtists = Array.isArray(value.artists) ? value.artists : [];
-  const rawTags = Array.isArray(value.tags) ? value.tags : [];
-
   return {
     $type: "app.rocksky.scrobble",
     album: value.album,
-    albumArtUrl: typeof value.albumArtUrl === "string" ? value.albumArtUrl : "",
-    albumArtist: typeof value.albumArtist === "string" ? value.albumArtist : "",
+    albumArtUrl: readString(value, "albumArtUrl"),
+    albumArtist: readString(value, "albumArtist"),
     artist: value.artist,
-    artists: rawArtists
+    artists: readArray(value, "artists")
       .map(parseRockskyArtist)
       .filter((artist): artist is RockskyArtist => artist !== null),
     createdAt: value.createdAt,
-    discNumber: typeof value.discNumber === "number" ? value.discNumber : 0,
-    duration: typeof value.duration === "number" ? value.duration : 0,
-    isrc: typeof value.isrc === "string" ? value.isrc : "",
-    mbid: typeof value.mbid === "string" ? value.mbid : "",
-    releaseDate: typeof value.releaseDate === "string" ? value.releaseDate : "",
-    spotifyLink: typeof value.spotifyLink === "string" ? value.spotifyLink : "",
-    tags: rawTags.filter((tag): tag is string => typeof tag === "string"),
+    discNumber: readNumber(value, "discNumber"),
+    duration: readNumber(value, "duration"),
+    isrc: readString(value, "isrc"),
+    mbid: readString(value, "mbid"),
+    releaseDate: readString(value, "releaseDate"),
+    spotifyLink: readString(value, "spotifyLink"),
+    tags: readArray(value, "tags").filter(
+      (tag): tag is string => typeof tag === "string",
+    ),
     title: value.title,
-    trackNumber: typeof value.trackNumber === "number" ? value.trackNumber : 0,
-    year: typeof value.year === "number" ? value.year : 0,
+    trackNumber: readNumber(value, "trackNumber"),
+    year: readNumber(value, "year"),
   };
 }
 
