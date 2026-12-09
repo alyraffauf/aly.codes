@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { Heart, MessageCircle, Repeat2 } from "lucide-react";
 import { FaBluesky } from "react-icons/fa6";
 import { blueskyPostUrl } from "@/lib/atproto/bluesky";
@@ -19,7 +20,11 @@ function formatDate(iso: string): string {
   });
 }
 
-export function BlueskyEmbedCard({ data }: { data: BlueskyPostData | null }) {
+export function BlueskyEmbedCard({
+  data,
+}: {
+  data: BlueskyPostData | null;
+}): ReactElement | null {
   if (!data) {
     return null;
   }

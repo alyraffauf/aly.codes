@@ -9,7 +9,7 @@ type UseRockskyListensOptions = {
   limit?: number;
 };
 
-type RockskySnapshot = {
+export type RockskySnapshot = {
   scrobbles: RockskyScrobbleRecord[];
   isLoading: boolean;
 };
@@ -92,7 +92,10 @@ function getRockskyStore(pds: string | null, limit: number): RockskyStore {
   return store;
 }
 
-export function useRockskyListens({ pds, limit }: UseRockskyListensOptions) {
+export function useRockskyListens({
+  pds,
+  limit,
+}: UseRockskyListensOptions): RockskySnapshot {
   const store = getRockskyStore(pds, limit ?? 4);
   return useSyncExternalStore(store.subscribe, store.getSnapshot, getServerSnapshot);
 }

@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { Post } from "@/lib/content/posts";
 import { PostPreview } from "@/app/components/PostPreview";
 
@@ -6,7 +7,7 @@ type PostListProps = {
   limit?: number;
 };
 
-export function PostList({ posts, limit }: PostListProps) {
+export function PostList({ posts, limit }: PostListProps): ReactElement {
   const visiblePosts = limit !== undefined && limit > 0 ? posts.slice(0, limit) : posts;
 
   return (

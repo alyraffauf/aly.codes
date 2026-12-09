@@ -1,10 +1,16 @@
+import type { ElementType, ReactElement, ReactNode } from "react";
+
 type SocialLinkProps = {
   href: string;
-  children: React.ReactNode;
-  icon: React.ElementType;
+  children: ReactNode;
+  icon: ElementType;
 };
 
-export function SocialLink({ href, children, icon: Icon }: SocialLinkProps) {
+export function SocialLink({
+  href,
+  children,
+  icon: Icon,
+}: SocialLinkProps): ReactElement {
   return (
     <>
       <a

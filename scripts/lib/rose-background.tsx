@@ -1,3 +1,4 @@
+import type { ReactElement, ReactNode } from "react";
 import { Rose } from "./rose";
 
 export const SIZE = { width: 1200, height: 630 };
@@ -18,18 +19,18 @@ export async function loadQuicksandBold(): Promise<ArrayBuffer> {
   }
 
   const fontResponse = await fetch(fontUrl);
-  return fontResponse.arrayBuffer();
+  return await fontResponse.arrayBuffer();
 }
 
 export function RoseBackground({
   children,
   variant = "full",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   /** "full" is the dense six-rose pattern used for the site OG image.
    *  "corner" is a quieter two-rose pattern for post covers. */
   variant?: "full" | "corner";
-}) {
+}): ReactElement {
   const corners = (
     <>
       <Rose size={180} color={ROSE_STRONG} rotate={-30} top={-30} left={-30} />

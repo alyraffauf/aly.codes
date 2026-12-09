@@ -9,7 +9,7 @@ const CACHE_KEY = "projectsData:v2";
 const CACHE_TIME_KEY = "projectsDataTime:v2";
 const CACHE_TTL_MS = 600_000;
 
-type ProjectsSnapshot = {
+export type ProjectsSnapshot = {
   projectsWithData: ProjectProps[];
   isLoading: boolean;
 };
@@ -180,6 +180,6 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function useProjects() {
+export function useProjects(): ProjectsSnapshot {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

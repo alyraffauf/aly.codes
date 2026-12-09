@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { Music2 } from "lucide-react";
 import type { RockskyScrobbleRecord } from "@/lib/providers/rocksky";
 
@@ -36,7 +37,7 @@ export function Scrobble({
   spotifyLink,
   albumArt,
   index,
-}: ScrobbleProps & { index: number }) {
+}: ScrobbleProps & { index: number }): ReactElement {
   return (
     <a
       href={spotifyLink}

@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 export type ProjectProps = {
   title: string;
   description: string;
@@ -22,7 +24,13 @@ function getLanguageColor(language: string): string {
   return colors[language] ?? "bg-zinc-500";
 }
 
-export function Project({ title, description, language, link, stars }: ProjectProps) {
+export function Project({
+  title,
+  description,
+  language,
+  link,
+  stars,
+}: ProjectProps): ReactElement {
   return (
     <>
       <a

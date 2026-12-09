@@ -1,8 +1,9 @@
+import type { ReactElement } from "react";
 import { MessageCircle } from "lucide-react";
 import { BlueskyEmbedCard } from "./BlueskyEmbedCard";
 import { useBlueskyMentions } from "@/hooks/useBlueskyMentions";
 
-export function BlueskyMentions({ subject }: { subject: string }) {
+export function BlueskyMentions({ subject }: { subject: string }): ReactElement {
   const { posts, isLoading, loadFailed } = useBlueskyMentions(subject);
 
   return (

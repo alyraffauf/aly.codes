@@ -1,5 +1,5 @@
 import { isValidElement, useContext } from "react";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { BlueskyEmbedCard } from "@/app/components/BlueskyEmbedCard";
 import { BlueskyEmbedContext } from "@/app/components/BlueskyEmbedContext";
 
@@ -7,7 +7,7 @@ type PostMarkdownPreProps = {
   children?: ReactNode;
 };
 
-export function PostMarkdownPre({ children }: PostMarkdownPreProps) {
+export function PostMarkdownPre({ children }: PostMarkdownPreProps): ReactElement {
   const blueskyDataByRef = useContext(BlueskyEmbedContext);
   const child: unknown = Array.isArray(children) ? children[0] : children;
   if (

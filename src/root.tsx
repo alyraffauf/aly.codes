@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import {
   Link,
   Links,
@@ -59,7 +60,7 @@ export const links: LinksFunction = () => [
     : [{ rel: "site.standard.publication", href: PUBLICATION_URI }]),
 ];
 
-export default function Root() {
+export default function Root(): ReactElement {
   const location = useLocation();
 
   return (

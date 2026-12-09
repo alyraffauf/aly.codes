@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { Link } from "react-router";
 
 type PostPreviewProps = {
@@ -16,7 +17,7 @@ export function PostPreview({
   description,
   cover,
   hideCover,
-}: PostPreviewProps) {
+}: PostPreviewProps): ReactElement {
   return (
     <>
       <Link

@@ -1,7 +1,14 @@
+import type { ReactElement } from "react";
 import { Scrobble } from "@/app/components/Scrobble";
 import { useRockskyListens } from "@/hooks/useRockskyListens";
 
-export function ScrobbleList({ pds, limit }: { pds: string | null; limit?: number }) {
+export function ScrobbleList({
+  pds,
+  limit,
+}: {
+  pds: string | null;
+  limit?: number;
+}): ReactElement {
   const { scrobbles, isLoading } = useRockskyListens({ pds, limit });
 
   if (isLoading) {
