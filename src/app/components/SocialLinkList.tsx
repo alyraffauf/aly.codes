@@ -1,7 +1,7 @@
-import SocialLink from "@/app/components/SocialLink";
+import { SocialLink } from "@/app/components/SocialLink";
 import { socialLinks } from "@/content/social";
 
-export default function SocialLinkList() {
+export function SocialLinkList() {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-5">

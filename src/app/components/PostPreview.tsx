@@ -9,7 +9,7 @@ type PostPreviewProps = {
   hideCover?: boolean;
 };
 
-export default function PostPreview({
+export function PostPreview({
   slug,
   title,
   date,

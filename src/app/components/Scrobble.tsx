@@ -22,7 +22,7 @@ function formatRelativeTime(createdAt: string) {
   return `${Math.round(elapsedHours / 24)} days ago`;
 }
 
-export default function Scrobble({
+export function Scrobble({
   title,
   artist,
   album,

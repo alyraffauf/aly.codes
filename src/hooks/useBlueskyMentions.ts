@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { backlinkAtUri, fetchBacklinks } from "@/lib/atproto/backlinks";
-import { getBlueskyPostsByUris, type BlueskyPostData } from "@/lib/atproto/bluesky";
+import { getBlueskyPostsByUris } from "@/lib/atproto/bluesky";
+import type { BlueskyPostData } from "@/lib/atproto/bluesky";
 
 export type UseBlueskyMentionsResult = {
   posts: BlueskyPostData[] | null;

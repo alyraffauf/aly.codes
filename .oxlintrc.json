@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -27,6 +27,19 @@
     ],
     "react/jsx-fragments": ["error", "syntax"],
     "react/self-closing-comp": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "typescript/consistent-type-imports": [
+      "error",
+      { "prefer": "type-imports", "fixStyle": "separate-type-imports" }
+    ],
+    "typescript/no-import-type-side-effects": "error",
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    "import/no-duplicates": "error",
+    "import/no-default-export": "error",
+    "import/no-cycle": "error",
+    "import/no-namespace": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "oxc/no-barrel-file": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -82,7 +95,26 @@
     {
       "files": ["src/lib/atproto/client.ts", "scripts/sync-standard-site.mts"],
       "rules": {
-        "unicorn/require-module-specifiers": "off"
+        "unicorn/require-module-specifiers": "off",
+        "import/no-empty-named-blocks": "off"
+      }
+    },
+    {
+      "files": ["src/**"],
+      "rules": {
+        "import/no-relative-parent-imports": "error"
+      }
+    },
+    {
+      "files": [
+        "src/routes/**",
+        "src/root.tsx",
+        "src/routes.ts",
+        "react-router.config.ts",
+        "vite.config.ts"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
       }
     }
   ],

@@ -4,7 +4,7 @@ type SocialLinkProps = {
   icon: React.ElementType;
 };
 
-export default function SocialLink({ href, children, icon: Icon }: SocialLinkProps) {
+export function SocialLink({ href, children, icon: Icon }: SocialLinkProps) {
   return (
     <>
       <a

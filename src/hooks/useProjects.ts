@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { type ProjectProps } from "@/app/components/Project";
+import type { ProjectProps } from "@/app/components/Project";
 import { projects } from "@/content/projects";
 import { getRepoData } from "@/lib/providers/github";
 import { getTangledRepo, getTangledStars } from "@/lib/providers/tangled";
@@ -135,6 +135,6 @@ function subscribe(listener: () => void) {
   };
 }
 
-export default function useProjects() {
+export function useProjects() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

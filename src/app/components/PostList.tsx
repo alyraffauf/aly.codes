@@ -1,12 +1,12 @@
 import type { Post } from "@/lib/content/posts";
-import PostPreview from "../components/PostPreview";
+import { PostPreview } from "@/app/components/PostPreview";
 
 type PostListProps = {
   posts: Post[];
   limit?: number;
 };
 
-export default function PostList({ posts, limit }: PostListProps) {
+export function PostList({ posts, limit }: PostListProps) {
   const visiblePosts = limit ? posts.slice(0, limit) : posts;
 
   return (

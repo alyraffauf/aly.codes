@@ -4,6 +4,6 @@ type MarkdownParagraphProps = {
   children?: ReactNode;
 };
 
-export default function MarkdownParagraph({ children }: MarkdownParagraphProps) {
+export function MarkdownParagraph({ children }: MarkdownParagraphProps) {
   return <p className="leading-relaxed">{children}</p>;
 }

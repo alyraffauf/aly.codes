@@ -1,7 +1,7 @@
-import Project from "@/app/components/Project";
-import useProjects from "@/hooks/useProjects";
+import { Project } from "@/app/components/Project";
+import { useProjects } from "@/hooks/useProjects";
 
-export default function ProjectList({ limit }: { limit?: number }) {
+export function ProjectList({ limit }: { limit?: number }) {
   const { projectsWithData, isLoading } = useProjects();
 
   if (isLoading) {

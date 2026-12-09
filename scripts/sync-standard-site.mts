@@ -1,6 +1,6 @@
 import { config } from "dotenv";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
 import toml from "toml";
 import sharp from "sharp";

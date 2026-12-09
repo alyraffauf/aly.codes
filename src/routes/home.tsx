@@ -1,15 +1,16 @@
 import { AudioLines, FolderGit, Rss } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { MetaFunction } from "react-router";
-import MarkdownParagraph from "@/app/components/MarkdownParagraph";
-import PostList from "@/app/components/PostList";
-import ProjectList from "@/app/components/ProjectList";
-import ScrobbleList from "@/app/components/ScrobbleList";
-import SocialLinkList from "@/app/components/SocialLinkList";
+import { MarkdownParagraph } from "@/app/components/MarkdownParagraph";
+import { PostList } from "@/app/components/PostList";
+import { ProjectList } from "@/app/components/ProjectList";
+import { ScrobbleList } from "@/app/components/ScrobbleList";
+import { SocialLinkList } from "@/app/components/SocialLinkList";
 import { ATPROTO_DID } from "@/config/atproto";
 import { getAtprotoIdentity } from "@/lib/atproto/identity";
 import { getAboutContent } from "@/lib/content/about";
-import { getAllPosts, type Post } from "@/lib/content/posts";
+import { getAllPosts } from "@/lib/content/posts";
+import type { Post } from "@/lib/content/posts";
 
 export const meta: MetaFunction = () => [
   { title: "Aly Raffauf" },

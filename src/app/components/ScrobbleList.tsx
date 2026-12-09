@@ -1,13 +1,7 @@
-import Scrobble from "@/app/components/Scrobble";
+import { Scrobble } from "@/app/components/Scrobble";
 import { useRockskyListens } from "@/hooks/useRockskyListens";
 
-export default function ScrobbleList({
-  pds,
-  limit,
-}: {
-  pds: string | null;
-  limit?: number;
-}) {
+export function ScrobbleList({ pds, limit }: { pds: string | null; limit?: number }) {
   const { scrobbles, isLoading } = useRockskyListens({ pds, limit });
 
   if (isLoading) {
