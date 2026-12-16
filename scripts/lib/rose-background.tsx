@@ -3,8 +3,8 @@ import { Rose } from "./rose";
 
 export const SIZE = { width: 1200, height: 630 };
 
-export const ROSE_STRONG = "rgba(253,164,175,0.7)";
-export const ROSE_SOFT = "rgba(254,205,211,0.85)";
+export const ROSE_STRONG = "rgba(216,74,146,0.22)";
+export const ROSE_SOFT = "rgba(208,186,195,0.55)";
 
 export async function loadQuicksandBold(): Promise<ArrayBuffer> {
   const cssResponse = await fetch(
@@ -68,7 +68,7 @@ export function RoseBackground({
         position: "relative",
         display: "flex",
         overflow: "hidden",
-        backgroundColor: "#fce7f3",
+        backgroundColor: "#f8eff3",
       }}
     >
       {corners}

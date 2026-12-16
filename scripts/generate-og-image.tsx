@@ -14,7 +14,7 @@ async function main() {
           fontFamily: "Quicksand",
           fontSize: 110,
           fontWeight: 700,
-          color: "#18181b",
+          color: "#624b55",
           letterSpacing: -2,
         }}
       >

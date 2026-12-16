@@ -11,6 +11,10 @@ bun install
 bun dev
 ```
 
+## Theme
+
+Light and dark modes (`prefers-color-scheme`) use the [madoromi](https://madoromi.moonwit.ch/#palettes/mix/hana-ikada,fukurokuju,sui-gyoku/complementary) `hana-ikada`, `fukurokuju`, and `sui-gyoku` complementary palette, with additional madoromi `haru` inks for project language badges.
+
 ## Static export
 
 `bun run build` generates static HTML, route data, RSS, and AT Protocol discovery files in `build/client`. Every published post is pre-rendered, so its metadata is available to crawlers before JavaScript runs. Project stars, recent listens, and Bluesky mentions are fetched in the browser after hydration.

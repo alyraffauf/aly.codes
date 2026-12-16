@@ -14,8 +14,8 @@ export function NavBarLink({ href, children }: NavBarLinkProps): ReactElement {
       className={({ isActive }) =>
         `rounded-xs border px-2.5 py-1 transition-colors ${
           isActive
-            ? "border-rose-200 bg-rose-50 text-zinc-900"
-            : "border-transparent hover:bg-rose-200/70"
+            ? "border-nijimi-0 bg-hyoshi text-sumi"
+            : "border-transparent hover:bg-chitsu"
         }`
       }
     >

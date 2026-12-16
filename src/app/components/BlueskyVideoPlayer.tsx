@@ -65,7 +65,7 @@ export function BlueskyVideoPlayer({
           e.preventDefault();
           setPlaying(true);
         }}
-        className="relative block w-full overflow-hidden rounded-xs border-2 border-rose-200"
+        className="relative block w-full overflow-hidden rounded-xs border-2 border-nijimi-0"
       >
         <img
           src={thumbnail}
@@ -87,7 +87,7 @@ export function BlueskyVideoPlayer({
       controls
       autoPlay
       poster={thumbnail}
-      className="w-full rounded-xs border-2 border-rose-200"
+      className="w-full rounded-xs border-2 border-nijimi-0"
       onClick={(e) => e.preventDefault()}
     />
   );

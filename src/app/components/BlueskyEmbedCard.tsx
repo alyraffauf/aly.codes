@@ -34,7 +34,7 @@ export function BlueskyEmbedCard({
   const avatar = data.author.avatar ?? "";
 
   return (
-    <div className="not-prose my-6 flex flex-col gap-3 rounded-sm border-2 border-rose-200 bg-rose-50 p-4">
+    <div className="not-prose my-6 flex flex-col gap-3 rounded-sm border-2 border-nijimi-0 bg-hyoshi p-4">
       <a
         href={url}
         target="_blank"
@@ -48,17 +48,17 @@ export function BlueskyEmbedCard({
               alt={authorName}
               width={40}
               height={40}
-              className="rounded-xs border-2 border-rose-200"
+              className="rounded-xs border-2 border-nijimi-0"
             />
           )}
           <div className="flex flex-col leading-tight">
-            <span className="font-semibold text-zinc-900">{authorName}</span>
-            <span className="text-sm text-zinc-500">@{data.author.handle}</span>
+            <span className="font-semibold text-sumi">{authorName}</span>
+            <span className="text-sm text-kasure-2">@{data.author.handle}</span>
           </div>
-          <FaBluesky className="ml-auto h-5 w-5 shrink-0 text-rose-400" />
+          <FaBluesky className="ml-auto h-5 w-5 shrink-0 text-sora" />
         </div>
 
-        <p className="whitespace-pre-line text-zinc-800">{data.text}</p>
+        <p className="whitespace-pre-line text-sumi">{data.text}</p>
       </a>
 
       <BlueskyEmbedMedia embed={data.embed} />
@@ -67,23 +67,23 @@ export function BlueskyEmbedCard({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex flex-wrap items-center gap-2 text-xs text-zinc-700 no-underline"
+        className="flex flex-wrap items-center gap-2 text-xs text-usuzumi-1 no-underline"
       >
-        <span className="rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+        <span className="rounded-xs border border-nijimi-0 bg-kami px-2 py-0.5">
           {formatDate(data.createdAt)}
         </span>
-        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
-          <Heart aria-hidden="true" className="size-3.5 fill-rose-200 text-rose-500" />
+        <span className="flex items-center gap-1 rounded-xs border border-nijimi-0 bg-kami px-2 py-0.5">
+          <Heart aria-hidden="true" className="size-3.5 fill-kaki/30 text-sakura" />
           {data.likeCount}
         </span>
-        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
-          <Repeat2 aria-hidden="true" className="size-3.5 text-emerald-600" />
+        <span className="flex items-center gap-1 rounded-xs border border-nijimi-0 bg-kami px-2 py-0.5">
+          <Repeat2 aria-hidden="true" className="size-3.5 text-wakaba" />
           {data.repostCount}
         </span>
-        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+        <span className="flex items-center gap-1 rounded-xs border border-nijimi-0 bg-kami px-2 py-0.5">
           <MessageCircle
             aria-hidden="true"
-            className="size-3.5 fill-sky-200 text-sky-500"
+            className="size-3.5 fill-sora/20 text-tokiwa"
           />
           {data.replyCount}
         </span>

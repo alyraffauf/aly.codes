@@ -21,7 +21,7 @@ export function BlueskyEmbedMedia({
             alt={image.alt}
             width={400}
             height={300}
-            className="rounded-xs border-2 border-rose-200 object-cover"
+            className="rounded-xs border-2 border-nijimi-0 object-cover"
           />
         ))}
       </div>

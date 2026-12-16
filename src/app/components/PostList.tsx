@@ -11,7 +11,7 @@ export function PostList({ posts, limit }: PostListProps): ReactElement {
   const visiblePosts = limit !== undefined && limit > 0 ? posts.slice(0, limit) : posts;
 
   return (
-    <div className="grid auto-rows-fr divide-y divide-rose-200">
+    <div className="grid auto-rows-fr divide-y divide-nijimi-0">
       {visiblePosts.map((post) => (
         <PostPreview
           key={post.slug}

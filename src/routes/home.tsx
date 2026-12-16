@@ -48,10 +48,10 @@ export default function Home({ loaderData }: HomeProps): ReactElement {
             alt="Aly Raffauf"
             width={256}
             height={256}
-            className="h-60 w-60 shrink-0 rounded-sm border-2 border-rose-200 object-cover md:h-auto md:w-64"
+            className="h-60 w-60 shrink-0 rounded-sm border-2 border-nijimi-0 object-cover md:h-auto md:w-64"
           />
           <div className="flex w-full flex-1 flex-col justify-between gap-4">
-            <div className="prose max-w-none prose-p:my-2.5 prose-p:first:mt-0 prose-p:last:mb-0 prose-a:text-rose-700 prose-a:hover:underline">
+            <div className="prose max-w-none prose-p:my-2.5 prose-p:first:mt-0 prose-p:last:mb-0 prose-a:text-botan prose-a:hover:underline">
               <ReactMarkdown components={markdownComponents}>
                 {loaderData.aboutContent}
               </ReactMarkdown>

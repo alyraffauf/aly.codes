@@ -65,7 +65,7 @@ export default function Root(): ReactElement {
   const location = useLocation();
 
   return (
-    <html lang="en" className="bg-pink-100 text-zinc-900">
+    <html lang="en" className="bg-kami text-sumi">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,7 +79,7 @@ export default function Root(): ReactElement {
       </head>
       <body className="font-sans antialiased">
         <BackgroundRoses />
-        <main className="min-h-screen max-w-3xl mx-auto p-8 text-zinc-900">
+        <main className="min-h-screen max-w-3xl mx-auto p-8 text-sumi">
           <header className="mb-12 flex items-center justify-between">
             {location.pathname === "/" ? (
               <h1 className="text-4xl font-bold">
@@ -90,7 +90,7 @@ export default function Root(): ReactElement {
                 <Link to="/">Aly Raffauf</Link>
               </div>
             )}
-            <nav className="hidden gap-2 md:flex">
+            <nav className="hidden items-center gap-2 md:flex">
               {navBarLinks.map((link) => (
                 <NavBarLink key={link.href} href={link.href}>
                   {link.label}

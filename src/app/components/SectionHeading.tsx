@@ -15,7 +15,7 @@ export function SectionHeading({
 
   return (
     <Heading className="mb-4 flex items-center gap-2.5 text-2xl font-semibold">
-      <span className="inline-flex items-center justify-center rounded-xs border-2 border-rose-200 bg-rose-50 p-1.5 text-rose-600">
+      <span className="inline-flex items-center justify-center rounded-xs border-2 border-nijimi-0 bg-hyoshi p-1.5 text-sakura">
         <Icon aria-hidden="true" className="size-4" />
       </span>
       {children}

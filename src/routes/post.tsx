@@ -122,15 +122,12 @@ export default function PostRoute({ loaderData }: PostProps): ReactElement {
       {atUri !== "" && <link rel="site.standard.document" href={atUri} />}
       <h1 className="mb-3 text-2xl font-semibold">{post.title}</h1>
       <div className="mb-8 flex flex-wrap items-center gap-2 text-xs">
-        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5 text-zinc-700">
-          <Calendar aria-hidden="true" className="size-3 text-rose-500" />
+        <span className="flex items-center gap-1 rounded-xs border border-nijimi-0 bg-hyoshi px-2 py-0.5 text-usuzumi-1">
+          <Calendar aria-hidden="true" className="size-3 text-sakura" />
           {post.date}
         </span>
         {(post.tags ?? []).map((tag) => (
-          <span
-            key={tag}
-            className="rounded-xs bg-rose-200/70 px-2 py-0.5 text-zinc-700"
-          >
+          <span key={tag} className="rounded-xs bg-sora/15 px-2 py-0.5 text-ruri">
             #{tag}
           </span>
         ))}
@@ -142,11 +139,11 @@ export default function PostRoute({ loaderData }: PostProps): ReactElement {
           alt={post.title}
           width={800}
           height={400}
-          className="mb-8 rounded-sm border-2 border-rose-200"
+          className="mb-8 rounded-sm border-2 border-nijimi-0"
         />
       )}
 
-      <div className="prose max-w-none prose-a:text-rose-700 prose-a:hover:underline prose-code:rounded-xs prose-code:bg-rose-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-zinc-800 prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-sm prose-pre:bg-rose-50 prose-pre:text-zinc-800 prose-hr:border-2 prose-hr:border-rose-300 prose-blockquote:rounded-r-xs prose-blockquote:border-l-2 prose-blockquote:border-rose-300 prose-blockquote:bg-rose-50/60 prose-blockquote:py-1 prose-blockquote:pr-4 prose-img:rounded-sm prose-img:border-2 prose-img:border-rose-200 prose-li:marker:text-rose-400 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit">
+      <div className="prose max-w-none prose-a:text-botan prose-a:hover:underline prose-code:rounded-xs prose-code:bg-hyoshi prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sumi prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-sm prose-pre:bg-hyoshi prose-pre:text-sumi prose-hr:border-2 prose-hr:border-nijimi-1 prose-blockquote:rounded-r-xs prose-blockquote:border-l-2 prose-blockquote:border-sakura prose-blockquote:bg-hyoshi/60 prose-blockquote:py-1 prose-blockquote:pr-4 prose-img:rounded-sm prose-img:border-2 prose-img:border-nijimi-0 prose-li:marker:text-sakura [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit">
         <BlueskyEmbedContext value={blueskyDataByRef}>
           <ReactMarkdown components={postMarkdownComponents}>
             {post.content}

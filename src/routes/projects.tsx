@@ -34,7 +34,7 @@ export default function Projects({ loaderData }: ProjectsProps): ReactElement {
       <SectionHeading as="h1" icon={FolderGit}>
         Projects
       </SectionHeading>
-      <div className="prose mb-4 max-w-none prose-a:text-rose-700 prose-a:hover:underline">
+      <div className="prose mb-4 max-w-none prose-a:text-botan prose-a:hover:underline">
         <ReactMarkdown components={markdownComponents}>
           {loaderData.projectsContent}
         </ReactMarkdown>

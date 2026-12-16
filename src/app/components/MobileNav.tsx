@@ -16,7 +16,7 @@ export function MobileNav({ links }: MobileNavProps): ReactElement {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center rounded-sm border-2 border-rose-200 bg-rose-50/70 p-2 transition-colors hover:bg-rose-300"
+        className="inline-flex items-center justify-center rounded-sm border-2 border-nijimi-0 bg-hyoshi p-2 transition-colors hover:bg-chitsu"
         aria-label="Toggle menu"
       >
         {isOpen ? (
@@ -27,7 +27,7 @@ export function MobileNav({ links }: MobileNavProps): ReactElement {
       </button>
 
       {isOpen && (
-        <div className="absolute right-8 top-20 z-10 flex min-w-36 flex-col gap-1 rounded-sm border-2 border-rose-200 bg-rose-50 p-2">
+        <div className="absolute right-8 top-20 z-10 flex min-w-36 flex-col gap-1 rounded-sm border-2 border-nijimi-0 bg-hyoshi p-2">
           {links.map((link) => (
             <NavLink
               key={link.href}
@@ -35,7 +35,7 @@ export function MobileNav({ links }: MobileNavProps): ReactElement {
               end={link.href === "/"}
               className={({ isActive }) =>
                 `rounded-xs px-2.5 py-1 transition-colors ${
-                  isActive ? "bg-pink-100 text-zinc-900" : "hover:bg-rose-200/70"
+                  isActive ? "bg-kami text-sumi" : "hover:bg-chitsu"
                 }`
               }
               onClick={() => setIsOpen(false)}

@@ -29,14 +29,14 @@ function rgb(r: number, g: number, b: number) {
   };
 }
 
-// Matches the site's Tailwind palette: bg-pink-100, text-zinc-900,
-// rose-700 link/accent color.
+// Matches the site's madoromi palette: kami (#f8eff3), sumi (#624b55),
+// sakura (#d84a92) accent.
 const BASIC_THEME = {
   $type: "site.standard.theme.basic",
-  background: rgb(252, 231, 243),
-  foreground: rgb(24, 24, 27),
-  accent: rgb(190, 18, 60),
-  accentForeground: rgb(255, 255, 255),
+  background: rgb(248, 239, 243),
+  foreground: rgb(98, 75, 85),
+  accent: rgb(216, 74, 146),
+  accentForeground: rgb(248, 239, 243),
 };
 
 const MIME_TYPES: Record<string, string> = {

@@ -95,7 +95,7 @@ async function main() {
             width: 56,
             height: 6,
             borderRadius: 3,
-            backgroundColor: "#be123c",
+            backgroundColor: "#d84a92",
             marginBottom: 28,
           }}
         />
@@ -106,7 +106,7 @@ async function main() {
             fontFamily: "Quicksand",
             fontSize: fontSizeForTitle(title),
             fontWeight: 700,
-            color: "#18181b",
+            color: "#624b55",
             letterSpacing: -1,
             lineHeight: 1.15,
             maxWidth: 920,
@@ -122,7 +122,7 @@ async function main() {
               fontFamily: "Quicksand",
               fontSize: 28,
               fontWeight: 500,
-              color: "#52525b",
+              color: "#7f6771",
               lineHeight: 1.3,
               maxWidth: 820,
               marginTop: 20,
@@ -145,7 +145,7 @@ async function main() {
               fontFamily: "Quicksand",
               fontSize: 24,
               fontWeight: 700,
-              color: "#be123c",
+              color: "#c03f8d",
             }}
           >
             Aly Raffauf
@@ -157,7 +157,7 @@ async function main() {
                 fontFamily: "Quicksand",
                 fontSize: 24,
                 fontWeight: 500,
-                color: "#a1a1aa",
+                color: "#8e7a82",
                 marginLeft: 10,
               }}
             >

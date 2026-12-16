@@ -16,7 +16,7 @@ export function ScrobbleList({
   }
 
   return (
-    <div className="grid auto-rows-fr divide-y divide-rose-200">
+    <div className="grid auto-rows-fr divide-y divide-nijimi-0">
       {scrobbles.slice(0, limit).map((scrobble, index) => (
         <Scrobble
           key={`${scrobble.createdAt}-${scrobble.mbid}`}

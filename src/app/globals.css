@@ -6,6 +6,102 @@
   --font-sans: "Quicksand Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* madoromi mix: hana-ikada, fukurokuju, sui-gyoku (complementary, hiru) */
+@theme {
+  --color-kami: #f8eff3;
+  --color-hyoshi: #f1e4e9;
+  --color-chitsu: #e7dadf;
+  --color-nijimi-0: #e1cad3;
+  --color-nijimi-1: #d0bac3;
+  --color-nijimi-2: #c0aab3;
+  --color-kasure-0: #b09ba3;
+  --color-kasure-1: #a18b94;
+  --color-kasure-2: #8e7a82;
+  --color-usuzumi-0: #7f6771;
+  --color-usuzumi-1: #735c65;
+  --color-sumi: #624b55;
+
+  --color-kaki: #f15997;
+  --color-sakura: #d84a92;
+  --color-botan: #c03f8d;
+  --color-beni: #a73689;
+
+  --color-yamabuki: #00a66b;
+  --color-wakaba: #00915c;
+
+  --color-sora: #028f81;
+  --color-tokiwa: #087b72;
+  --color-ruri: #176664;
+  --color-ai: #245355;
+
+  /* Additional madoromi haru inks for distinct language badges */
+  --color-lang-ts: #1955bf;
+  --color-lang-nix: #6928bd;
+  --color-lang-rust: #c84112;
+  --color-lang-js: #8f7314;
+  --color-lang-css: #9d3b83;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+/* madoromi mix: hana-ikada, fukurokuju, sui-gyoku (complementary, yoru) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-kami: #281b20;
+    --color-hyoshi: #201419;
+    --color-chitsu: #35252c;
+    --color-nijimi-0: #3e2d34;
+    --color-nijimi-1: #544249;
+    --color-nijimi-2: #68555c;
+    --color-kasure-0: #7c6870;
+    --color-kasure-1: #917d85;
+    --color-kasure-2: #a7929a;
+    --color-usuzumi-0: #c0a6b0;
+    --color-usuzumi-1: #d7bcc6;
+    --color-sumi: #eacfda;
+
+    --color-kaki: #ffa6d2;
+    --color-sakura: #ff8abe;
+    --color-botan: #fe68a2;
+    --color-beni: #ffbee0;
+
+    --color-yamabuki: #00dda0;
+    --color-wakaba: #41f0bd;
+
+    --color-sora: #7dd8d4;
+    --color-tokiwa: #00c888;
+    --color-ruri: #54c8c0;
+    --color-ai: #2ab7aa;
+
+    --color-lang-ts: #6eadff;
+    --color-lang-nix: #ddb3ff;
+    --color-lang-rust: #ff9c6e;
+    --color-lang-js: #ffc849;
+    --color-lang-css: #fe8dc0;
+  }
+}
+
+.prose {
+  --tw-prose-body: var(--color-sumi);
+  --tw-prose-headings: var(--color-sumi);
+  --tw-prose-lead: var(--color-usuzumi-0);
+  --tw-prose-links: var(--color-botan);
+  --tw-prose-bold: var(--color-sumi);
+  --tw-prose-counters: var(--color-kasure-2);
+  --tw-prose-bullets: var(--color-sakura);
+  --tw-prose-hr: var(--color-nijimi-1);
+  --tw-prose-quotes: var(--color-usuzumi-1);
+  --tw-prose-quote-borders: var(--color-sakura);
+  --tw-prose-captions: var(--color-usuzumi-0);
+  --tw-prose-code: var(--color-sumi);
+  --tw-prose-pre-code: var(--color-sumi);
+  --tw-prose-pre-bg: var(--color-hyoshi);
+  --tw-prose-th-borders: var(--color-nijimi-1);
+  --tw-prose-td-borders: var(--color-nijimi-0);
+}
+
 @keyframes pulse-subtle {
   0%,
   100% {

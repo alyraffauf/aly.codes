@@ -11,16 +11,16 @@ export function BlueskyMentions({ subject }: { subject: string }): ReactElement 
     <section className="not-prose mt-12">
       <SectionHeading icon={MessageCircle}>Mentions</SectionHeading>
 
-      {isLoading && <p className="text-sm text-zinc-500">Loading mentions…</p>}
+      {isLoading && <p className="text-sm text-kasure-2">Loading mentions…</p>}
 
       {loadFailed && (
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-kasure-2">
           Mentions couldn&apos;t be loaded right now.
         </p>
       )}
 
       {posts !== null && posts.length === 0 && (
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-kasure-2">
           No mentions yet. Share this post on Bluesky to start the conversation.
         </p>
       )}

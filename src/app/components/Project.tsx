@@ -11,18 +11,18 @@ export type ProjectProps = {
 
 function getLanguageColor(language: string): string {
   const colors: Record<string, string> = {
-    Gleam: "bg-pink-200",
-    Go: "bg-cyan-200",
-    TypeScript: "bg-blue-200",
-    JavaScript: "bg-yellow-200",
-    Python: "bg-green-200",
-    Rust: "bg-orange-200",
-    Nix: "bg-indigo-200",
-    Shell: "bg-zinc-200",
-    CSS: "bg-purple-200",
+    Gleam: "bg-kaki/20 text-botan",
+    Go: "bg-sora/20 text-ruri",
+    TypeScript: "bg-lang-ts/18 text-lang-ts",
+    JavaScript: "bg-lang-js/18 text-lang-js",
+    Python: "bg-yamabuki/20 text-wakaba",
+    Rust: "bg-lang-rust/18 text-lang-rust",
+    Nix: "bg-lang-nix/18 text-lang-nix",
+    Shell: "bg-nijimi-0/70 text-sumi",
+    CSS: "bg-lang-css/18 text-lang-css",
   };
 
-  return colors[language] ?? "bg-zinc-500";
+  return colors[language] ?? "bg-nijimi-0/70 text-sumi";
 }
 
 export function Project({
@@ -36,7 +36,7 @@ export function Project({
     <a
       href={link}
       target="_blank"
-      className="block border-r border-b border-rose-200 p-4 transition-colors hover:bg-rose-300 md:last:odd:col-span-2"
+      className="block border-r border-b border-nijimi-0 p-4 transition-colors hover:bg-chitsu md:last:odd:col-span-2"
     >
       <div className="flex justify-between items-center">
         <h3 className="text-xl font-semibold">{title}</h3>
@@ -45,17 +45,14 @@ export function Project({
           <span className={`${getLanguageColor(language)} px-2 py-0.5 rounded-xs`}>
             {language}
           </span>
-          <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5">
-            <Star
-              aria-hidden="true"
-              className="size-3.5 fill-amber-300 text-amber-500"
-            />
+          <span className="flex items-center gap-1 rounded-xs border border-nijimi-0 bg-hyoshi px-2 py-0.5 text-usuzumi-1">
+            <Star aria-hidden="true" className="size-3.5 fill-kaki/30 text-sakura" />
             {stars}
           </span>
         </div>
       </div>
 
-      <p className="text-sm text-zinc-600 mt-1">{description}</p>
+      <p className="mt-1 text-sm text-usuzumi-0">{description}</p>
     </a>
   );
 }
