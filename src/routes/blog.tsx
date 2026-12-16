@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
+import { Rss } from "lucide-react";
 import type { LinksFunction, MetaFunction } from "react-router";
 import { PostList } from "@/app/components/PostList";
+import { SectionHeading } from "@/app/components/SectionHeading";
 import { getAllPosts } from "@/lib/content/posts";
 import type { Post } from "@/lib/content/posts";
 
@@ -24,7 +26,9 @@ type BlogProps = {
 export default function Blog({ loaderData }: BlogProps): ReactElement {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-semibold">Blog</h1>
+      <SectionHeading as="h1" icon={Rss}>
+        Blog
+      </SectionHeading>
       <PostList posts={loaderData.posts} />
     </>
   );

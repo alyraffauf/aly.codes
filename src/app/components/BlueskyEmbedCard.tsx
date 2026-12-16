@@ -34,7 +34,7 @@ export function BlueskyEmbedCard({
   const avatar = data.author.avatar ?? "";
 
   return (
-    <div className="not-prose my-6 flex flex-col gap-3 rounded-lg border-2 border-rose-200 bg-rose-50 p-4">
+    <div className="not-prose my-6 flex flex-col gap-3 rounded-sm border-2 border-rose-200 bg-rose-50 p-4">
       <a
         href={url}
         target="_blank"
@@ -48,7 +48,7 @@ export function BlueskyEmbedCard({
               alt={authorName}
               width={40}
               height={40}
-              className="rounded-full"
+              className="rounded-xs border-2 border-rose-200"
             />
           )}
           <div className="flex flex-col leading-tight">
@@ -67,17 +67,25 @@ export function BlueskyEmbedCard({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-4 text-sm text-zinc-500 no-underline"
+        className="flex flex-wrap items-center gap-2 text-xs text-zinc-700 no-underline"
       >
-        <span>{formatDate(data.createdAt)}</span>
-        <span className="flex items-center gap-1">
-          <Heart className="h-4 w-4" /> {data.likeCount}
+        <span className="rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+          {formatDate(data.createdAt)}
         </span>
-        <span className="flex items-center gap-1">
-          <Repeat2 className="h-4 w-4" /> {data.repostCount}
+        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+          <Heart aria-hidden="true" className="size-3.5 fill-rose-200 text-rose-500" />
+          {data.likeCount}
         </span>
-        <span className="flex items-center gap-1">
-          <MessageCircle className="h-4 w-4" /> {data.replyCount}
+        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+          <Repeat2 aria-hidden="true" className="size-3.5 text-emerald-600" />
+          {data.repostCount}
+        </span>
+        <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-pink-100/80 px-2 py-0.5">
+          <MessageCircle
+            aria-hidden="true"
+            className="size-3.5 fill-sky-200 text-sky-500"
+          />
+          {data.replyCount}
         </span>
       </a>
     </div>

@@ -90,7 +90,7 @@ export default function Root(): ReactElement {
                 <Link to="/">Aly Raffauf</Link>
               </div>
             )}
-            <nav className="hidden gap-4 md:flex">
+            <nav className="hidden gap-2 md:flex">
               {navBarLinks.map((link) => (
                 <NavBarLink key={link.href} href={link.href}>
                   {link.label}

@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { Star } from "lucide-react";
 
 export type ProjectProps = {
   title: string;
@@ -35,17 +36,21 @@ export function Project({
     <a
       href={link}
       target="_blank"
-      className="block p-4 border-2 border-rose-200 rounded-lg hover:bg-rose-300 transition-colors hover:scale-105 hover:animate-jiggle"
+      className="block border-r border-b border-rose-200 p-4 transition-colors hover:bg-rose-300 md:last:odd:col-span-2"
     >
       <div className="flex justify-between items-center">
         <h3 className="text-xl font-semibold">{title}</h3>
 
-        <div className="flex gap-4 text-sm shrink-0">
-          <span className={`${getLanguageColor(language)} px-2 py-0.5 rounded-full`}>
+        <div className="flex gap-2 text-sm shrink-0">
+          <span className={`${getLanguageColor(language)} px-2 py-0.5 rounded-xs`}>
             {language}
           </span>
-          <span className="border border-zinc-300 px-2 py-0.5 rounded-full">
-            ⭐ {stars}
+          <span className="flex items-center gap-1 rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5">
+            <Star
+              aria-hidden="true"
+              className="size-3.5 fill-amber-300 text-amber-500"
+            />
+            {stars}
           </span>
         </div>
       </div>

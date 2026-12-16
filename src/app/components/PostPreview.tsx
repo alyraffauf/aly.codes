@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { Calendar, Rose } from "lucide-react";
 import { Link } from "react-router";
 
 type PostPreviewProps = {
@@ -18,23 +19,41 @@ export function PostPreview({
   cover,
   hideCover,
 }: PostPreviewProps): ReactElement {
+  const showCover =
+    cover !== undefined && cover !== null && cover !== "" && hideCover !== true;
+
   return (
     <Link
       key={slug}
       to={`/blog/${slug}`}
-      className="block p-4 border-2 border-rose-200 rounded-lg hover:bg-rose-300 transition-colors hover:scale-105 hover:animate-jiggle"
+      className="grid grid-cols-[3rem_1fr_auto] items-center gap-4 px-2 py-3 transition-colors hover:bg-rose-300"
     >
-      {cover !== undefined && cover !== null && cover !== "" && hideCover !== true && (
-        <div className="relative h-80 mb-3">
-          <img src={`/${cover}`} alt={title} className="object-cover rounded" />
+      {showCover ? (
+        <img
+          src={`/${cover}`}
+          alt={title}
+          className="size-12 rounded-xs border-2 border-rose-200 object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex size-12 items-center justify-center rounded-xs border-2 border-rose-200 bg-rose-50 text-rose-300"
+        >
+          <Rose className="size-6" />
         </div>
       )}
 
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <div className="min-w-0">
+        <h3 className="text-lg font-semibold leading-snug">{title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm leading-tight text-zinc-600">
+          {description}
+        </p>
+      </div>
 
-      <p className="text-xs text-zinc-600 mt-1">{date}</p>
-
-      <p className="text-sm text-zinc-600 mt-1">{description}</p>
+      <span className="flex items-center gap-1 whitespace-nowrap rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs text-zinc-700">
+        <Calendar aria-hidden="true" className="size-3 text-rose-500" />
+        {date}
+      </span>
     </Link>
   );
 }

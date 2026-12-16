@@ -5,8 +5,8 @@ import type { GithubProject, TangledProject } from "@/content/projects";
 import { getRepoData } from "@/lib/providers/github";
 import { getTangledRepo, getTangledStars } from "@/lib/providers/tangled";
 
-const CACHE_KEY = "projectsData:v2";
-const CACHE_TIME_KEY = "projectsDataTime:v2";
+const CACHE_KEY = "projectsData:v3";
+const CACHE_TIME_KEY = "projectsDataTime:v3";
 const CACHE_TTL_MS = 600_000;
 
 export type ProjectsSnapshot = {
@@ -85,45 +85,65 @@ function ensureInitializedFromCache() {
 
 type FetchedProject = ProjectProps & { stars: number };
 
-async function fetchGithubProject(project: GithubProject): Promise<FetchedProject> {
+type FetchResult = {
+  project: FetchedProject;
+  ok: boolean;
+};
+
+async function fetchGithubProject(project: GithubProject): Promise<FetchResult> {
   const fallbackLink = `https://github.com/${project.repo}`;
   const repoData = await getRepoData(project.repo);
   if (!repoData) {
     return {
-      title: project.title,
-      description: "No description",
-      language: "Unknown",
-      link: fallbackLink,
-      stars: 0,
+      ok: false,
+      project: {
+        title: project.title,
+        description: "No description",
+        language: "Unknown",
+        link: fallbackLink,
+        stars: 0,
+      },
     };
   }
 
   return {
-    title: project.title,
-    description: nonEmpty(repoData.description) ?? "No description",
-    language: nonEmpty(repoData.language) ?? "Unknown",
-    link: nonEmpty(repoData.homepage) ?? nonEmpty(repoData.html_url) ?? fallbackLink,
-    stars: repoData.stargazers_count,
+    ok: true,
+    project: {
+      title: project.title,
+      description: nonEmpty(repoData.description) ?? "No description",
+      language: nonEmpty(repoData.language) ?? "Unknown",
+      link: nonEmpty(repoData.homepage) ?? nonEmpty(repoData.html_url) ?? fallbackLink,
+      stars: repoData.stargazers_count,
+    },
   };
 }
 
-async function fetchTangledProject(project: TangledProject): Promise<FetchedProject> {
+async function fetchTangledProject(project: TangledProject): Promise<FetchResult> {
   const [repo, stars] = await Promise.all([
     getTangledRepo(project.repoDid),
     getTangledStars(project.repoDid),
   ]);
 
   return {
-    title: project.title,
-    description: nonEmpty(repo?.description) ?? "No description",
-    language: project.language,
-    link: nonEmpty(repo?.website) ?? `https://tangled.org/${project.repo}`,
-    stars,
+    ok: repo !== null && stars !== null,
+    project: {
+      title: project.title,
+      description: nonEmpty(repo?.description) ?? "No description",
+      language: project.language,
+      link: nonEmpty(repo?.website) ?? `https://tangled.org/${project.repo}`,
+      stars: stars ?? 0,
+    },
   };
 }
 
-async function fetchAllProjects(): Promise<FetchedProject[]> {
-  const data = await Promise.all(
+type FetchAllResult = {
+  projects: FetchedProject[];
+  allSucceeded: boolean;
+  anySucceeded: boolean;
+};
+
+async function fetchAllProjects(): Promise<FetchAllResult> {
+  const results = await Promise.all(
     projects.map((project) =>
       project.source === "github"
         ? fetchGithubProject(project)
@@ -131,7 +151,30 @@ async function fetchAllProjects(): Promise<FetchedProject[]> {
     ),
   );
 
-  return data.toSorted((a, b) => b.stars - a.stars);
+  const sorted = results
+    .map((result) => result.project)
+    .toSorted((a, b) => b.stars - a.stars);
+
+  return {
+    projects: sorted,
+    allSucceeded: results.every((result) => result.ok),
+    anySucceeded: results.some((result) => result.ok),
+  };
+}
+
+function writeCachedProjects(data: FetchedProject[], now: number) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    localStorage.setItem(CACHE_TIME_KEY, String(now));
+  } catch {
+    // Ignore storage write errors (e.g., private browsing quota).
+  }
+}
+
+function notifyListeners() {
+  for (const listener of listeners) {
+    listener();
+  }
 }
 
 async function refreshProjects() {
@@ -141,20 +184,17 @@ async function refreshProjects() {
   inFlight = true;
 
   try {
-    const sorted = await fetchAllProjects();
-    const now = Date.now();
+    const result = await fetchAllProjects();
 
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(sorted));
-      localStorage.setItem(CACHE_TIME_KEY, String(now));
-    } catch {
-      // Ignore storage write errors (e.g., private browsing quota).
+    if (result.allSucceeded) {
+      const now = Date.now();
+      writeCachedProjects(result.projects, now);
+      cachedAt = now;
     }
 
-    cachedAt = now;
-    snapshot = { projectsWithData: sorted, isLoading: false };
-    for (const listener of listeners) {
-      listener();
+    if (result.anySucceeded || snapshot.projectsWithData.length === 0) {
+      snapshot = { projectsWithData: result.projects, isLoading: false };
+      notifyListeners();
     }
   } finally {
     inFlight = false;

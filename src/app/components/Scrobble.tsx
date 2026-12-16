@@ -43,7 +43,7 @@ export function Scrobble({
       href={spotifyLink}
       target="_blank"
       rel="noreferrer"
-      className="group grid grid-cols-[3.5rem_1fr_auto] items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-rose-300"
+      className="group grid grid-cols-[3rem_1fr_auto] items-center gap-4 px-2 py-3 transition-colors hover:bg-rose-300"
     >
       {albumArt !== undefined && albumArt !== "" ? (
         <img
@@ -51,21 +51,21 @@ export function Scrobble({
           alt={`${album} album art`}
           width={48}
           height={48}
-          className={`size-12 rounded-md object-cover shadow-sm transition-transform group-hover:rotate-0 ${index % 2 === 0 ? "-rotate-2" : "rotate-2"}`}
+          className={`size-12 rounded-xs border-2 border-rose-200 object-cover shadow-sm transition-transform group-hover:rotate-0 ${index % 2 === 0 ? "-rotate-2" : "rotate-2"}`}
         />
       ) : (
         <div />
       )}
 
       <div className="min-w-0">
-        <h3 className="line-clamp-2 text-lg font-semibold leading-tight">{title}</h3>
-        <p className="mt-1 line-clamp-2 text-xs leading-tight text-zinc-600">
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug">{title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm leading-tight text-zinc-600">
           {artist} · {album}
         </p>
       </div>
 
-      <span className="flex items-center gap-1 whitespace-nowrap text-xs text-rose-500">
-        <Music2 className="size-3" />
+      <span className="flex items-center gap-1 whitespace-nowrap rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs text-zinc-700">
+        <Music2 aria-hidden="true" className="size-3 text-rose-500" />
         {formatRelativeTime(createdAt)}
       </span>
     </a>

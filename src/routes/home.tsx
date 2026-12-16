@@ -6,6 +6,7 @@ import { MarkdownParagraph } from "@/app/components/MarkdownParagraph";
 import { PostList } from "@/app/components/PostList";
 import { ProjectList } from "@/app/components/ProjectList";
 import { ScrobbleList } from "@/app/components/ScrobbleList";
+import { SectionHeading } from "@/app/components/SectionHeading";
 import { SocialLinkList } from "@/app/components/SocialLinkList";
 import { ATPROTO_DID } from "@/config/atproto";
 import { getAtprotoIdentity } from "@/lib/atproto/identity";
@@ -47,7 +48,7 @@ export default function Home({ loaderData }: HomeProps): ReactElement {
             alt="Aly Raffauf"
             width={256}
             height={256}
-            className="h-60 w-60 shrink-0 rounded-lg object-cover md:h-auto md:w-64"
+            className="h-60 w-60 shrink-0 rounded-sm border-2 border-rose-200 object-cover md:h-auto md:w-64"
           />
           <div className="flex w-full flex-1 flex-col justify-between gap-4">
             <div className="prose max-w-none prose-p:my-2.5 prose-p:first:mt-0 prose-p:last:mb-0 prose-a:text-rose-700 prose-a:hover:underline">
@@ -61,29 +62,17 @@ export default function Home({ loaderData }: HomeProps): ReactElement {
       </section>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold">
-          <span className="flex items-center gap-2">
-            <FolderGit /> Recent Projects
-          </span>
-        </h2>
+        <SectionHeading icon={FolderGit}>Recent Projects</SectionHeading>
         <ProjectList limit={8} />
       </section>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold">
-          <span className="flex items-center gap-2">
-            <AudioLines /> Recent Listens
-          </span>
-        </h2>
+        <SectionHeading icon={AudioLines}>Recent Listens</SectionHeading>
         <ScrobbleList pds={loaderData.pds} limit={3} />
       </section>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold">
-          <span className="flex items-center gap-2">
-            <Rss /> Recent Blogs
-          </span>
-        </h2>
+        <SectionHeading icon={Rss}>Recent Blogs</SectionHeading>
         <PostList posts={loaderData.posts} limit={3} />
       </section>
     </>

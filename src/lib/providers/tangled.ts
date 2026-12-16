@@ -9,25 +9,25 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-export async function getTangledStars(repoDid: string): Promise<number> {
+export async function getTangledStars(repoDid: string): Promise<number | null> {
   try {
     const url = new URL("/xrpc/org.tangled.feed.countStars", TANGLED_API);
     url.searchParams.set("subject", repoDid);
     const response = await fetch(url);
     if (!response.ok) {
-      return 0;
+      return null;
     }
     const data: unknown = await response.json();
     if (!isRecord(data)) {
-      return 0;
+      return null;
     }
     return typeof data.count === "number" &&
       Number.isSafeInteger(data.count) &&
       data.count >= 0
       ? data.count
-      : 0;
+      : null;
   } catch {
-    return 0;
+    return null;
   }
 }
 

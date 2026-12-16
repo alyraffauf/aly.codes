@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { MessageCircle } from "lucide-react";
 import { BlueskyEmbedCard } from "./BlueskyEmbedCard";
+import { SectionHeading } from "./SectionHeading";
 import { useBlueskyMentions } from "@/hooks/useBlueskyMentions";
 
 export function BlueskyMentions({ subject }: { subject: string }): ReactElement {
@@ -8,10 +9,7 @@ export function BlueskyMentions({ subject }: { subject: string }): ReactElement 
 
   return (
     <section className="not-prose mt-12">
-      <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
-        <MessageCircle className="h-5 w-5 text-rose-400" />
-        Mentions
-      </h2>
+      <SectionHeading icon={MessageCircle}>Mentions</SectionHeading>
 
       {isLoading && <p className="text-sm text-zinc-500">Loading mentions…</p>}
 

@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
 type NavBarLinkProps = {
   href: string;
@@ -8,8 +8,18 @@ type NavBarLinkProps = {
 
 export function NavBarLink({ href, children }: NavBarLinkProps): ReactElement {
   return (
-    <Link to={href} className="mr-4 hover:underline">
+    <NavLink
+      to={href}
+      end={href === "/"}
+      className={({ isActive }) =>
+        `rounded-xs border px-2.5 py-1 transition-colors ${
+          isActive
+            ? "border-rose-200 bg-rose-50 text-zinc-900"
+            : "border-transparent hover:bg-rose-200/70"
+        }`
+      }
+    >
       {children}
-    </Link>
+    </NavLink>
   );
 }

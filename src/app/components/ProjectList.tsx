@@ -10,17 +10,19 @@ export function ProjectList({ limit }: { limit?: number }): ReactElement {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {projectsWithData.slice(0, limit).map((project) => (
-        <Project
-          key={project.title}
-          title={project.title}
-          description={project.description}
-          link={project.link}
-          language={project.language}
-          stars={project.stars}
-        />
-      ))}
+    <div className="overflow-hidden">
+      <div className="-mb-px -mr-px grid grid-cols-1 md:grid-cols-2">
+        {projectsWithData.slice(0, limit).map((project) => (
+          <Project
+            key={project.title}
+            title={project.title}
+            description={project.description}
+            link={project.link}
+            language={project.language}
+            stars={project.stars}
+          />
+        ))}
+      </div>
     </div>
   );
 }
